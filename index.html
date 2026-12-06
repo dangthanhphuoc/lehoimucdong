@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lễ hội Mục đồng Phong Lệ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600;700&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+/* VOICE: warm, lively, for students and visitors; facts carefully sourced.
+   IDEA: a village festival banner (cờ mục đồng) carried across the rice fields.
+   PICTURE: a herd boy on a buffalo with a red flag, communal-house roof behind, paddies in rows.
+   COLOUR and TYPE: paddy green ground, straw yellow, flag red accent; Baloo 2 display + Be Vietnam Pro.
+   LAYOUT: full-bleed bands; hero scene, facts strip, map, timeline, game, archive, chat, sources. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf5,#0f1610);--ink:light-dark(#1b241c,#ecf0e6);--mut:light-dark(#56604f,#a9b3a0);
+--card:light-dark(#ffffff,#18231a);--line:light-dark(#dfe3d4,#2b3a2d);
+--green:#2f6b3a;--green2:light-dark(#e6efdc,#1d2e1f);--straw:#f2c94c;--straw2:light-dark(#fff4cf,#3a3216);--red:#c8102e;--brown:#4a3426}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+h1,h2,h3{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px}
+a{color:inherit}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;max-width:68ch;color:var(--mut)}
+nav{position:sticky;top:0;z-index:20;background:var(--green);color:#fff;display:flex;gap:4px;align-items:center;padding:8px max(4vw,12px);overflow-x:auto;scrollbar-width:none}
+nav b{flex:none;font-family:"Baloo 2";font-size:20px;margin-right:12px;white-space:nowrap}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:999px;font-size:15px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:#ffffff22}
+@media(max-width:900px){nav{position:static}}
+.hero{background:var(--green);color:#fff;padding-top:clamp(24px,4vw,48px);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(44px,7vw,84px);color:var(--straw);margin-bottom:.15em}
+.hero p{font-size:17px;max-width:52ch;color:#e8f1e2}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 40px}
+.btn{font:600 16px "Be Vietnam Pro",sans-serif;border:0;border-radius:12px;padding:12px 18px;min-height:44px;cursor:pointer;background:var(--straw);color:#2a2109;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.red{background:var(--red);color:#fff}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--straw);outline-offset:2px}
+.scene{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .cta{margin-bottom:8px}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:24px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.fact small{display:block;color:var(--mut);font-size:14px}
+.fact strong{display:block;font-size:19px;margin:4px 0}
+.chk{display:inline-block;background:var(--straw2);color:light-dark(#6b4e00,#f2d57a);border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700;white-space:nowrap;cursor:help}
+.src{font-size:13px;color:var(--mut)}
+.src a{color:var(--mut)}
+/* map */
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-top:20px;align-items:start}
+@media(max-width:860px){.mapgrid{grid-template-columns:1fr}}
+.mapbox{background:var(--green2);border-radius:20px;padding:8px;border:1px solid var(--line)}
+.pt{cursor:pointer}.pt circle{transition:r .2s}
+.pt:hover circle.dot,.pt.on circle.dot{fill:var(--red)}
+.pt:focus{outline:none}.pt:focus-visible circle.dot{stroke:var(--straw);stroke-width:5}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.panel .row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.qr{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px;border-top:1px dashed var(--line);padding-top:14px}
+.qr #qrc{background:#fff;padding:8px;border-radius:10px;width:132px;height:132px}
+.qr #qrc img,.qr #qrc canvas{width:116px!important;height:116px!important}
+input,select,textarea{font:16px "Be Vietnam Pro",sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+label{font-weight:600;font-size:15px}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}
+.step{background:var(--card);border-radius:18px;padding:20px;border:1px solid var(--line);position:relative}
+.step .when{font-family:"Baloo 2";font-size:28px;color:var(--green);line-height:1}
+:root[data-theme=dark] .step .when{color:var(--straw)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .step .when{color:var(--straw)}}
+/* game */
+.game{background:var(--straw);color:#2a2109}
+.game .lead{color:#4a3b10}
+.board{background:#fffbea;border-radius:22px;padding:clamp(16px,3vw,28px);margin-top:20px;box-shadow:0 10px 0 #d9ab1f}
+.track{position:relative;height:74px;margin:6px 0 18px;background:repeating-linear-gradient(90deg,#9cc37a 0 22px,#8ab567 22px 24px);border-radius:14px;overflow:hidden}
+.track .goal{position:absolute;right:8px;top:8px;font-size:13px;font-weight:700;background:var(--red);color:#fff;border-radius:8px;padding:2px 8px}
+#buf{position:absolute;left:0;bottom:4px;width:84px;transition:left .6s cubic-bezier(.3,1.4,.5,1)}
+@media(prefers-reduced-motion:reduce){#buf{transition:none}html{scroll-behavior:auto}}
+.q{font-size:20px;font-weight:700;margin:6px 0 14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.opt{text-align:left;font:16px "Be Vietnam Pro",sans-serif;padding:14px;border-radius:12px;border:2px solid #e6d9a6;background:#fff;color:#2a2109;cursor:pointer;min-height:52px}
+.opt:hover{border-color:var(--green)}
+.opt.ok{background:#dff0d3;border-color:#2f6b3a}.opt.no{background:#fbe0e3;border-color:var(--red)}
+.exp{margin-top:12px;font-size:15px;background:#f6efd2;border-radius:12px;padding:12px 14px}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}
+.badge{background:#fffbea;border-radius:16px;padding:14px;text-align:center;opacity:.45;filter:grayscale(1)}
+.badge.got{opacity:1;filter:none;box-shadow:0 0 0 3px var(--red)}
+.badge svg{width:64px;height:64px}
+.badge b{display:block;font-size:15px}.badge small{font-size:13px}
+/* archive */
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.tools input{flex:1 1 260px;width:auto}
+.chip{font:600 14px "Be Vietnam Pro",sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.entry{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.entry .cat{font-size:13px;font-weight:700;color:var(--green)}
+:root[data-theme=dark] .entry .cat{color:var(--straw)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .entry .cat{color:var(--straw)}}
+.entry h3{font-size:20px;margin:2px 0 6px}
+.entry p{margin:0 0 8px;font-size:15px}
+mark{background:var(--straw);color:#2a2109;border-radius:3px}
+.empty{padding:20px;color:var(--mut)}
+details.contrib{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+details.contrib summary{cursor:pointer;font-weight:700;font-size:17px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.form .full{grid-column:1/-1}
+/* chat */
+.chatband{background:var(--green);color:#fff}
+.chatband .lead{color:#dbe8d3}
+.chat{max-width:760px;background:var(--card);color:var(--ink);border-radius:22px;margin-top:20px;display:flex;flex-direction:column;overflow:hidden}
+.log{height:380px;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:15px;white-space:pre-line}
+.msg.bot{background:var(--green2);border-bottom-left-radius:4px}
+.msg.me{align-self:flex-end;background:var(--straw);color:#2a2109;border-bottom-right-radius:4px}
+.msg .src{display:block;margin-top:6px}
+.sugg{display:flex;gap:8px;overflow-x:auto;padding:0 18px 10px}
+.sugg .chip{flex:none}
+.chat form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+/* sources */
+ol.srcs li{margin-bottom:8px}
+.warn{background:var(--straw2);border-radius:16px;padding:18px 20px;margin-top:20px}
+.warn li{margin-bottom:8px}
+footer{background:var(--brown);color:#f1e7da;padding:32px max(5vw,16px);font-size:15px}
+.hint{font-size:14px;color:var(--mut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<nav aria-label="Mục lục">
+  <b>Mục đồng Phong Lệ</b>
+  <a href="#gioi-thieu">Giới thiệu</a><a href="#ban-do">Bản đồ</a><a href="#dien-trinh">Diễn trình</a><a href="#thu-tai">Thử tài</a><a href="#tu-dien">Từ điển sống</a><a href="#hoi-dap">Hỏi đáp</a><a href="#nguon">Nguồn</a>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Lễ hội Mục đồng</h1>
+      <p>Lễ hội dân gian của làng Phong Lệ (Đà Nẵng), nơi trẻ chăn trâu được “ăn trên ngồi trước”, cùng dân làng rước Thần Nông và cầu mưa thuận gió hòa, mùa màng bội thu.</p>
+      <div class="cta"><a class="btn" href="#ban-do">Khám phá bản đồ</a><a class="btn ghost" href="#thu-tai">Chơi “Thử tài Mục đồng”</a></div>
+    </div>
+    <svg class="scene" viewBox="0 0 640 400" role="img" aria-label="Tranh minh họa: em bé mục đồng cưỡi trâu, cầm cờ đỏ, phía sau là mái đình và cánh đồng lúa">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8a4c"/><stop offset="1" stop-color="#2f6b3a"/></linearGradient>
+        <linearGradient id="pad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc37a"/><stop offset="1" stop-color="#6fa152"/></linearGradient>
+        <g id="rice"><path d="M0 0 q-3 -14 -9 -20 M0 0 q2 -16 0 -24 M0 0 q4 -12 10 -18" stroke="#3d7a35" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
+      </defs>
+      <rect width="640" height="400" fill="url(#sky)"/>
+      <circle cx="540" cy="70" r="38" fill="#f2c94c"/><circle cx="540" cy="70" r="54" fill="#f2c94c" opacity=".18"/>
+      <!-- communal house -->
+      <g transform="translate(60 150)">
+        <rect x="20" y="58" width="190" height="52" fill="#7a4b33"/><rect x="20" y="58" width="190" height="8" fill="#5e3826"/>
+        <rect x="95" y="74" width="40" height="36" fill="#3a2318"/>
+        <path d="M0 62 Q115 20 230 62 L210 40 Q115 4 20 40 Z" fill="#a8432f"/>
+        <path d="M-6 66 q-6 -14 6 -18 M236 66 q6 -14 -6 -18" stroke="#a8432f" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M30 34 Q115 -2 200 34 L180 18 Q115 -12 50 18 Z" fill="#c25a3c"/>
+        <circle cx="115" cy="2" r="6" fill="#f2c94c"/>
+      </g>
+      <!-- fields -->
+      <path d="M0 262 Q320 236 640 262 V400 H0Z" fill="url(#pad)"/>
+      <g opacity=".55" stroke="#5b8f42" stroke-width="2"><path d="M0 300 Q320 280 640 300"/><path d="M0 340 Q320 322 640 340"/><path d="M0 378 Q320 362 640 378"/></g>
+      <g><use href="#rice" x="40" y="296"/><use href="#rice" x="90" y="300"/><use href="#rice" x="140" y="298"/><use href="#rice" x="460" y="296"/><use href="#rice" x="520" y="300"/><use href="#rice" x="580" y="298"/><use href="#rice" x="70" y="350"/><use href="#rice" x="130" y="352"/><use href="#rice" x="500" y="350"/><use href="#rice" x="590" y="354"/><use href="#rice" x="30" y="392"/><use href="#rice" x="610" y="394"/></g>
+      <!-- buffalo -->
+      <g transform="translate(250 230)">
+        <ellipse cx="90" cy="128" rx="96" ry="10" fill="#1f3d22" opacity=".35"/>
+        <rect x="30" y="80" width="18" height="46" rx="6" fill="#3b2a20"/><rect x="128" y="80" width="18" height="46" rx="6" fill="#3b2a20"/>
+        <rect x="50" y="84" width="16" height="42" rx="6" fill="#4a3426"/><rect x="148" y="84" width="16" height="42" rx="6" fill="#4a3426"/>
+        <path d="M14 46 Q20 18 70 22 L150 24 Q190 28 188 70 Q186 98 150 96 L40 96 Q10 92 14 46Z" fill="#4a3426"/>
+        <path d="M30 34 Q70 26 150 30" stroke="#6b4c39" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M188 52 q10 26 -2 44" stroke="#4a3426" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <g transform="translate(-6 40)"><ellipse cx="0" cy="12" rx="28" ry="22" fill="#4a3426"/><ellipse cx="-14" cy="22" rx="12" ry="9" fill="#5e4434"/><circle cx="4" cy="4" r="3.5" fill="#f5efe4"/>
+        <path d="M-6 -6 Q-46 -24 -40 -48 Q-30 -26 6 -12" fill="#e8dcc6"/><path d="M14 -8 Q40 -30 30 -52 Q46 -28 22 -4" fill="#e8dcc6"/></g>
+        <!-- child -->
+        <g transform="translate(92 -30)">
+          <path d="M-14 50 L-26 78 M14 50 L24 80" stroke="#2c4a8a" stroke-width="10" stroke-linecap="round"/>
+          <path d="M-18 14 Q0 6 18 14 L16 54 L-16 54Z" fill="#2c4a8a"/>
+          <circle cx="0" cy="-2" r="13" fill="#e8b48a"/>
+          <path d="M-28 -6 Q0 -34 28 -6 Q0 -14 -28 -6Z" fill="#e3c26a"/><path d="M-30 -6 L30 -6" stroke="#b8922f" stroke-width="3"/>
+          <path d="M16 22 L40 -4" stroke="#e8b48a" stroke-width="7" stroke-linecap="round"/>
+          <line x1="42" y1="-90" x2="40" y2="10" stroke="#7a5a2b" stroke-width="5" stroke-linecap="round"/>
+          <path d="M42 -90 Q74 -84 96 -92 Q90 -70 98 -52 Q74 -60 42 -54Z" fill="#c8102e"/>
+          <path d="M42 -90 Q74 -84 96 -92" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<section class="band" id="gioi-thieu">
+  <div class="wrap">
+    <h2>Một lễ hội dành cho trẻ chăn trâu</h2>
+    <p class="lead">“Mục đồng” là những đứa trẻ chăn trâu. Theo các chư lão làng Phong Lệ, mục đồng chơi thân với Thần Nông, vị thần của đồng ruộng; thần đi qua ruộng nhà nào thì nhà đó gặp may, lúa tốt <span class="src">[2]</span>. Nhà nghiên cứu Bùi Văn Tiếng nhận xét lễ hội có thông điệp tiến bộ về quyền trẻ em và sự bình đẳng, điều hiếm thấy trong bối cảnh xã hội phong kiến <span class="src">[8]</span>.</p>
+    <div class="facts">
+      <div class="fact"><small>Địa điểm</small><strong>Làng Phong Lệ, phường Hòa Xuân, TP Đà Nẵng</strong><span class="src">Trước 2025: thôn Phong Nam, xã Hòa Châu, huyện Hòa Vang [2][6][7]</span></div>
+      <div class="fact"><small>Thời gian</small><strong>Khoảng mùng 1 tháng 4 âm lịch</strong><span class="src">Năm 2026: 16 và 17/5 dương lịch [6][7]</span> <span class="chk" title="Các nguồn ghi khác nhau: mùng 1/4, mùng 4/4, hoặc 19–20/3 âm lịch">Cần kiểm chứng</span></div>
+      <div class="fact"><small>Chu kỳ xưa</small><strong>“Tam niên nhất lệ”: 3 năm một lần</strong><span class="src">Sau giãn thành 6 năm, rồi 12 năm [1][4]</span></div>
+      <div class="fact"><small>Lịch sử</small><strong>Gián đoạn sau năm 1936</strong><span class="src">Phục dựng 2007, 2010, 2014, 2024 và 2026 [2][7]</span></div>
+      <div class="fact"><small>Di tích</small><strong>Đình Thần Nông: di tích cấp thành phố (2007)</strong><span class="src">Nhà thờ Tiền hiền Phong Lệ: cấp thành phố (2025) [9]</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ban-do" style="background:var(--green2)">
+  <div class="wrap">
+    <h2>Hành trình Mục đồng số</h2>
+    <p class="lead">Bấm vào từng điểm để xem thuyết minh, nghe đọc tự động, gắn file thu âm của nhóm em, và in mã QR dán tại thực địa. Đây là sơ đồ minh họa, không đúng vị trí và tỉ lệ thật.</p>
+    <div class="mapgrid">
+      <div class="mapbox">
+        <svg id="map" viewBox="0 0 800 520" role="group" aria-label="Sơ đồ minh họa không gian lễ hội" style="width:100%;height:auto;display:block">
+          <rect width="800" height="520" rx="16" fill="#cfe3b8"/>
+          <path d="M0 40 Q200 80 400 50 T800 70 V0 H0Z" fill="#8fc1d9"/><text x="560" y="34" font-size="16" fill="#2b5a74" font-style="italic">Sông Cẩm Lệ</text>
+          <g stroke="#a9c98b" stroke-width="2">
+            <path d="M300 150 H780 M300 230 H780 M300 310 H780 M300 390 H780 M300 470 H780"/>
+            <path d="M380 110 V500 M480 110 V500 M580 110 V500 M680 110 V500"/>
+          </g>
+          <path id="route" d="M600 330 C520 300 420 320 330 280 S200 220 170 190" stroke="#c8102e" stroke-width="5" stroke-dasharray="12 10" fill="none"/>
+          <text x="380" y="330" font-size="15" fill="#8a0b20" font-weight="700">Đường rước Thần Nông</text>
+          <path d="M610 230 C700 200 740 300 690 380 C640 450 520 440 470 400" stroke="#2f6b3a" stroke-width="3" stroke-dasharray="4 8" fill="none"/>
+          <text x="640" y="470" font-size="15" fill="#1f4d27" font-weight="700">Lối dạo đồng</text>
+          <g id="pts"></g>
+        </svg>
+      </div>
+      <div class="panel" id="panel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="dien-trinh">
+  <div class="wrap">
+    <h2>Diễn trình lễ hội</h2>
+    <p class="lead">Theo mô tả về lễ hội xưa (ba ngày ba đêm) và lễ hội được phục dựng ngày nay.</p>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<section class="band game" id="thu-tai">
+  <div class="wrap">
+    <h2>Thử tài Mục đồng</h2>
+    <p class="lead">Mỗi câu đúng, chú trâu tiến một bước về Đình Thần Nông. Trả lời đúng 3, 6, 9 và 12 câu để mở khóa huy hiệu. Câu hỏi được trộn ngẫu nhiên từ bộ 16 câu, mỗi câu đều ghi nguồn.</p>
+    <div class="board">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:700"><span id="gq">Câu 1/12</span><span id="gs">Điểm: 0</span></div>
+      <div class="track" aria-hidden="true"><span class="goal">Đình Thần Nông</span>
+        <svg id="buf" viewBox="0 0 100 70"><ellipse cx="50" cy="66" rx="40" ry="4" fill="#00000030"/><rect x="24" y="42" width="8" height="22" rx="3" fill="#3b2a20"/><rect x="66" y="42" width="8" height="22" rx="3" fill="#3b2a20"/><path d="M16 30 Q20 18 40 18 H76 Q92 20 90 40 Q88 50 74 48 H30 Q12 46 16 30Z" fill="#4a3426"/><ellipse cx="88" cy="34" rx="12" ry="10" fill="#4a3426"/><path d="M86 26 Q100 14 98 4 M92 26 Q104 22 106 14" stroke="#e8dcc6" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="46" cy="10" r="6" fill="#e8b48a"/><path d="M40 16 H52 V22 H40Z" fill="#2c4a8a"/><line x1="54" y1="-6" x2="52" y2="20" stroke="#7a5a2b" stroke-width="2"/><path d="M54 -6 H70 L66 0 L70 6 H54Z" fill="#c8102e"/></svg>
+      </div>
+      <div id="gbox"></div>
+    </div>
+    <div class="badges" id="badges"></div>
+  </div>
+</section>
+
+<section class="band" id="tu-dien">
+  <div class="wrap">
+    <h2>Từ điển sống và kho tư liệu</h2>
+    <p class="lead">Tra nhanh địa danh, nghi lễ, vật phẩm, trò chơi và làn điệu của lễ hội. Mục nào có nhãn “Cần kiểm chứng” là chỗ các nguồn chưa thống nhất hoặc chưa tìm thấy tư liệu, các em nên hỏi thêm các bô lão trong làng.</p>
+    <div class="tools"><label class="sr" for="kw">Tìm kiếm</label><input id="kw" type="search" placeholder="Gõ từ cần tìm, ví dụ: cờ, Cồn Thần, bài chòi…"><div id="cats" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
+    <div class="cards" id="cards"></div>
+    <details class="contrib">
+      <summary>Đóng góp tư liệu từ cộng đồng</summary>
+      <p class="hint">Ghi lại lời kể, câu hát, ảnh hay hiện vật em sưu tầm được. Bản đóng góp được lưu tạm trên máy này; bấm “Sao chép” để gửi cho thầy cô hoặc nhóm.</p>
+      <form id="cf" class="form">
+        <div><label for="cn">Tên mục</label><input id="cn" required maxlength="80" placeholder="Ví dụ: Câu hát mục đồng"></div>
+        <div><label for="cw">Người cung cấp (bô lão, người dân…)</label><input id="cw" maxlength="80" placeholder="Họ tên, tuổi, nơi ở"></div>
+        <div class="full"><label for="ct">Nội dung</label><textarea id="ct" required rows="4" maxlength="2000"></textarea></div>
+        <div><label for="cd">Ngày ghi (dd/mm/yyyy)</label><input id="cd" maxlength="10" placeholder="dd/mm/yyyy"></div>
+        <div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap"><button class="btn" type="submit" style="background:var(--green);color:#fff">Lưu đóng góp</button><button class="btn ghost" type="button" id="ccopy">Sao chép tất cả</button></div>
+      </form>
+      <div id="clist" class="cards" style="margin-top:14px"></div>
+    </details>
+  </div>
+</section>
+
+<section class="band chatband" id="hoi-dap">
+  <div class="wrap">
+    <h2>Hỏi Mục đồng</h2>
+    <p class="lead">Trợ lý trả lời dựa trên bộ câu hỏi đáp đã soạn sẵn từ các nguồn bên dưới, nên chỉ trả lời được những gì có trong tư liệu.</p>
+    <div class="chat">
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="sugg" id="sugg"></div>
+      <form id="chatf"><label class="sr" for="ci">Câu hỏi</label><input id="ci" autocomplete="off" placeholder="Ví dụ: Lễ hội tổ chức mấy năm một lần?"><button class="btn red" type="submit">Gửi</button></form>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="nguon">
+  <div class="wrap">
+    <h2>Nguồn tham khảo</h2>
+    <ol class="srcs" id="srcs"></ol>
+    <div class="warn">
+      <h3>Những điểm cần học sinh kiểm chứng</h3>
+      <ul>
+        <li><b>Ngày tổ chức:</b> báo Tiền Phong (2026) ghi mùng 1 tháng 4 âm lịch; báo Nhân Dân (2011) ghi lễ xưa vào mùng 4 tháng 4 âm lịch; trang mia.vn ghi chiều 19 và 20 tháng 3 âm lịch. Nên hỏi Ban tổ chức hoặc các chư lão.</li>
+        <li><b>Chu kỳ hiện nay:</b> một cán bộ phường nói lễ được tổ chức hằng năm [6], nhưng các lần phục dựng được ghi nhận là 2007, 2010, 2014, 2024, 2026 [7].</li>
+        <li><b>Số tộc họ tham gia:</b> VinWonders ghi 17 tộc họ, mia.vn ghi 13 tộc họ.</li>
+        <li><b>“Ngôi đình duy nhất thờ Thần Nông”:</b> báo Nhân Dân (2011) viết vậy, nhưng nhiều nơi khác ở Việt Nam cũng có đền, miếu thờ Thần Nông. Chỉ nên viết “hiếm có”, trừ khi tìm được tài liệu chuyên ngành khẳng định.</li>
+        <li><b>Cồn Thần và “đá thần”:</b> năm 2026, báo Tiền Phong nhắc lễ dâng tại “khu vực đá thần” ngoài đồng; cần hỏi xem đó có phải là Cồn Thần hay không.</li>
+        <li><b>Lời các điệu hát mục đồng:</b> chưa tìm thấy lời hát được công bố trên mạng. Đây là phần tư liệu quý mà nhóm có thể ghi âm, chép lại từ người cao tuổi.</li>
+        <li><b>Từ “dừng”</b> (một nông cụ treo trên cờ đại kỳ) chưa rõ nghĩa trong nguồn, cần hỏi người dân địa phương.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b style="font-family:'Baloo 2';font-size:22px">Sản phẩm dự thi của học sinh</b><br>
+    Nhóm tác giả: ……………………… · Trường: ……………………… · Giáo viên hướng dẫn: ………………………<br>
+    <span style="opacity:.8">Nội dung tổng hợp từ báo chí, có ghi nguồn từng mục. Tranh minh họa và sơ đồ do nhóm vẽ, không phải ảnh tư liệu.</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const S=[
+["Báo Nhân Dân, “Lễ Mục đồng làng Phong Lệ”, 12/01/2011","https://nhandan.vn/le-muc-dong-lang-phong-le-post520576.html"],
+["Báo Văn hóa, “Lễ hội ‘độc nhất vô nhị’ về trẻ mục đồng”, 10/05/2024","https://baovanhoa.vn/van-hoa/le-hoi-doc-nhat-vo-nhi-ve-tre-muc-dong-93398.html"],
+["Báo Văn hóa, “Về Hòa Vang vui Lễ hội mục đồng”, 08/05/2024","https://baovanhoa.vn/van-hoa/ve-hoa-vang-vui-le-hoi-muc-dong-93199.html"],
+["VinWonders, “Lễ hội rước Mục đồng”","https://vinwonders.com/vi/wonderpedia/news/le-hoi-ruoc-muc-dong/"],
+["Mia.vn, “Độc đáo lễ hội rước Mục đồng Đà Nẵng”","https://mia.vn/cam-nang-du-lich/doc-dao-le-hoi-ruoc-muc-dong-da-nang-danh-rieng-cho-tre-em-chan-trau-noi-con-co-1812"],
+["Báo Tiền Phong, “Lễ rước Thần Nông”, 17/05/2026","https://tienphong.vn/le-ruoc-than-nong-post1843906.tpo"],
+["Báo Đại Đoàn Kết, “Rực rỡ sắc màu đoàn rước Thần Nông trong Lễ hội Mục đồng Đà Nẵng”, 17/05/2026","https://daidoanket.vn/ruc-ro-sac-mau-doan-ruoc-than-nong-trong-le-hoi-muc-dong-da-nang.html"],
+["Báo Đại Đoàn Kết, “Tọa đàm bảo tồn Lễ hội Mục đồng”, 16/05/2026","https://daidoanket.vn/toa-dam-bao-ton-le-hoi-muc-dong-doc-nhat-vo-nhi-trong-qua-trinh-do-thi-hoa.html"],
+["Báo Đại Đoàn Kết, “Đà Nẵng: Giữ hồn làng cổ Phong Nam”, 08/06/2026","https://daidoanket.vn/da-nang-giu-hon-lang-co-phong-nam-giua-nhip-song-do-thi-hien-dai.html"],
+["UNESCO, “The art of Bài Chòi in Central Viet Nam” (ghi danh năm 2017)","https://ich.unesco.org/en/RL/the-art-of-bai-choi-in-central-viet-nam-01222"]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const refs=a=>a.map(n=>`<a href="${S[n-1][1]}" target="_blank" rel="noopener" title="${esc(S[n-1][0])}">[${n}]</a>`).join('');
+const fold=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
+let store={};try{store=JSON.parse(localStorage.getItem('mucdong')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('mucdong',JSON.stringify(store))}catch(e){}};
+
+$('srcs').innerHTML=S.map(s=>`<li>${esc(s[0])}. <a href="${s[1]}" target="_blank" rel="noopener">${esc(s[1].replace('https://',''))}</a></li>`).join('');
+
+/* ---------- map ---------- */
+const P=[
+{id:'dinh',n:'Đình Thần Nông',x:170,y:190,t:'Nơi thờ Thần Nông và tổ chức tế lễ cầu mưa thuận gió hòa, mùa màng tốt tươi. Đình có từ trước thời vua Thiệu Trị. Khi đoàn rước về đến đình, người chủ trì khấn rồi đặt bài vị Thần Nông lên ban thờ; các chư phái tộc lần lượt vào dâng hương trong lễ an vị thần. Đình được công nhận là di tích lịch sử văn hóa cấp thành phố năm 2007.',r:[1,2,3,4]},
+{id:'con',n:'Cồn Thần',x:600,y:330,t:'Gò cỏ giữa cánh đồng. Tương truyền đàn vịt đi qua bị dính chân, dân làng cho là nơi thần ngự nên gọi là Cồn Thần. Lạ thay, trẻ chăn trâu vào tìm trâu lạc lại đều bình an, nên Cồn Thần thành nơi tụ tập của mục đồng. Lễ hội rước Thần Nông từ Cồn Thần về đình.',r:[1,4]},
+{id:'dong',n:'Cánh đồng Phong Lệ',x:690,y:250,t:'Nơi diễn ra lễ dạo đồng. Các mục đồng cầm cờ đi quanh cánh đồng, thể hiện ước nguyện mùa màng bội thu. Năm 2026, đoàn rước xuất phát khoảng 17 giờ từ đình, qua khu dân cư ra cánh đồng làm lễ, rồi thắp đuốc thiêng rước thần về đình.',r:[4,5,6]},
+{id:'tienhien',n:'Nhà thờ Tiền hiền Phong Lệ',x:120,y:330,t:'Thờ các vị tiền hiền có công khai lập làng. Theo mô tả lễ hội xưa, tối ngày rước có hát mục đồng và hát tuồng tại sân nhà thờ Tiền hiền. Công trình được công nhận di tích cấp thành phố năm 2025.',r:[5,9]},
+{id:'san',n:'Sân chơi dân gian',x:300,y:430,t:'Trò chơi diễn ra trong làng và ven đường đoàn rước: kéo co, nhảy dây, rồng rắn lên mây. Lễ hội năm 2026 có thêm bắt vịt, bắt cá bằng nơm, hò đối đáp, đánh trống, hô hát bài chòi và trẻ em cưỡi trâu, chơi đèn lồng.',r:[4,6,7]}];
+let cur=null,audio={},qr=null;
+$('pts').innerHTML=P.map((p,i)=>`<g class="pt" data-i="${i}" tabindex="0" role="button" aria-label="${p.n}" transform="translate(${p.x} ${p.y})"><circle r="30" fill="#fff" opacity=".55"/><circle class="dot" r="20" fill="#2f6b3a" stroke="#fff" stroke-width="3"/><text y="7" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">${i+1}</text><rect x="-${p.n.length*4.6+10}" y="30" width="${p.n.length*9.2+20}" height="28" rx="14" fill="#fff"/><text y="50" text-anchor="middle" font-size="16" font-weight="700" fill="#1b241c">${p.n}</text></g>`).join('');
+const vi=()=>{try{return speechSynthesis.getVoices().find(v=>/^vi/i.test(v.lang))}catch(e){return null}};
+function show(i){
+  cur=i;const p=P[i];
+  document.querySelectorAll('.pt').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));
+  $('panel').innerHTML=`<div class="cat" style="font-weight:700;color:var(--mut);font-size:14px">Điểm ${i+1}/${P.length}</div><h3>${p.n}</h3><p>${p.t}</p><div class="src">Nguồn: ${refs(p.r)}</div>
+  <div class="row"><button class="btn" id="speak">Nghe thuyết minh</button><button class="btn ghost" id="stop">Dừng</button><label class="btn ghost" for="af" style="font-weight:600">Gắn file thu âm<input id="af" type="file" accept="audio/*" class="sr"></label></div>
+  <div id="aud">${audio[p.id]?`<audio controls src="${audio[p.id]}" style="width:100%"></audio>`:''}</div><p class="hint" id="vmsg"></p>
+  <div class="qr"><div id="qrc"></div><div style="flex:1 1 200px"><label for="qu">Mã QR dẫn tới điểm này</label><input id="qu"><p class="hint">Dán địa chỉ web của trang (sau khi chia sẻ) vào ô trên, mã QR tự cập nhật; chụp màn hình để in dán tại thực địa.</p></div></div>
+  <div class="row"><button class="btn ghost" id="prev">‹ Điểm trước</button><button class="btn ghost" id="next">Điểm sau ›</button></div>`;
+  $('speak').onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(p.n+'. '+p.t);u.lang='vi-VN';const v=vi();if(v)u.voice=v;else $('vmsg').textContent='Máy này chưa có giọng đọc tiếng Việt nên có thể đọc sai dấu. Hãy gắn file thu âm của nhóm.';speechSynthesis.speak(u)}catch(e){$('vmsg').textContent='Trình duyệt không hỗ trợ đọc tự động. Hãy gắn file thu âm của nhóm.'}};
+  $('stop').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}};
+  $('af').onchange=e=>{const f=e.target.files[0];if(!f)return;audio[p.id]=URL.createObjectURL(f);$('aud').innerHTML=`<audio controls src="${audio[p.id]}" style="width:100%"></audio>`;$('vmsg').textContent='Đã gắn “'+f.name+'” cho điểm này (chỉ trong lần mở trang hiện tại).'};
+  $('prev').onclick=()=>show((i+P.length-1)%P.length);$('next').onclick=()=>show((i+1)%P.length);
+  const base=(store.url||location.href).split('#')[0];$('qu').value=base;
+  const draw=()=>{const u=$('qu').value.trim().split('#')[0]+'#diem-'+p.id;$('qrc').innerHTML='';try{new QRCode($('qrc'),{text:u,width:116,height:116,correctLevel:QRCode.CorrectLevel.M})}catch(e){$('qrc').textContent='Không tạo được QR'}};
+  $('qu').oninput=()=>{store.url=$('qu').value.trim();save();draw()};draw();
+}
+document.querySelectorAll('.pt').forEach(g=>{g.onclick=()=>show(+g.dataset.i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(+g.dataset.i)}}});
+const fromHash=()=>{const m=location.hash.match(/^#diem-(\w+)/);if(m){const i=P.findIndex(p=>p.id===m[1]);if(i>=0){show(i);$('ban-do').scrollIntoView()}}};
+show(0);fromHash();addEventListener('hashchange',fromHash);
+
+/* ---------- timeline ---------- */
+const T=[
+['Chuẩn bị','Các tộc họ làm cờ nhỏ và cờ “đại kỳ” cán tre dài khoảng 5 m, treo tứ linh, tứ nghệ và nông cụ (cày, bừa, cuốc, gàu sòng, nia). Mỗi họ làm tượng gỗ chạm khắc; cây đại kỳ nặng phải ba trai tráng khiêng.',[4,5]],
+['Ngày 1: Dạo đồng','Các mục đồng cầm cờ đi quanh cánh đồng, cầu mùa màng bội thu. Đây là dịp con cháu xa quê về đông đủ nhất.',[4,5]],
+['Ngày 2: Rước Thần Nông','Kiệu bốn mái do bốn mục đồng khiêng, rước từ Cồn Thần về đình. Cờ mục đồng đi đầu, tiếp đến cờ các tộc họ, cổ nhạc, chiêng trống. Nhà nuôi trâu đội mâm xôi, hoa quả, gà hoặc đầu heo theo đám rước. Sau tế lễ, dân làng ăn cỗ cùng chức sắc và mục đồng.',[4,5]],
+['Đêm hội: Hát','Dưới ánh đuốc là hát mục đồng và hát tuồng; mục đồng được chơi các trò dân gian.',[1,4,5]],
+['Ngày nay','Phần lễ gồm rước Thần Nông từ Cồn Thần về đình, lễ an vị thần, rước thần dạo đồng. Phần hội gồm chấm cờ mục đồng và mâm xôi gà của các tộc họ, hát mừng mục đồng, hô hát bài chòi, hò đối đáp, bắt vịt, bắt cá bằng nơm.',[2,3,6,7]]];
+$('tl').innerHTML=T.map(s=>`<div class="step"><div class="when">${s[0]}</div><p>${s[1]}</p><div class="src">Nguồn: ${refs(s[2])}</div></div>`).join('');
+
+/* ---------- game ---------- */
+const Q=[
+['Lễ hội Mục đồng gắn với làng nào?',['Làng Phong Lệ','Làng Túy Loan','Làng Phước Kiều','Làng Lộc Yên'],0,'Lễ hội của làng Phong Lệ, nay thuộc phường Hòa Xuân, TP Đà Nẵng.',[2,6]],
+['Từ năm 2026, làng Phong Lệ thuộc đơn vị hành chính nào?',['Phường Hòa Xuân, TP Đà Nẵng','Huyện Hòa Vang','Thị xã Điện Bàn','Tỉnh Quảng Ngãi'],0,'Sau khi sắp xếp chính quyền hai cấp, làng thuộc phường Hòa Xuân; trước đó thuộc xã Hòa Châu, huyện Hòa Vang.',[6,7]],
+['“Mục đồng” nghĩa là gì?',['Người đánh cá','Trẻ chăn trâu','Thầy cúng','Người cày ruộng'],1,'Mục đồng là những đứa trẻ chăn trâu.',[2]],
+['Vị thần được thờ ở đình làng trong lễ hội là ai?',['Thành Hoàng','Thần Tài','Thần Nông','Sơn Thần'],2,'Lễ hội gắn với Đình Thần Nông, vị thần của nông nghiệp, đồng ruộng.',[2]],
+['Theo truyền thuyết, vì sao gò cỏ giữa đồng được gọi là Cồn Thần?',['Có ngôi miếu cổ','Đàn vịt đi qua bị dính chân','Có cây đa nghìn năm','Vua từng dừng chân'],1,'Đàn vịt bị dính chân xuống đất, dân làng cho là nơi thần ngự.',[4]],
+['Lễ rước Thần Nông đi từ đâu về đâu?',['Từ sông về chợ','Từ đình ra biển','Từ Cồn Thần về Đình Thần Nông','Từ nhà thờ họ ra đồng'],2,'Thần Nông được rước từ Cồn Thần về Đình Thần Nông.',[2,3]],
+['“Tam niên nhất lệ” nghĩa là gì?',['Mỗi năm ba lần','Ba năm một lần','Ba ngày ba đêm','Ba họ cùng làm'],1,'Ba năm tổ chức một lần; về sau giãn thành 6 năm, rồi 12 năm.',[2,4]],
+['Trước khi được phục dựng, lễ hội tổ chức lần cuối vào năm nào?',['1936','1945','1975','1986'],0,'Lần tổ chức cuối là năm 1936, sau đó gián đoạn hơn 70 năm.',[2]],
+['Lễ hội được phục dựng lần đầu vào năm nào?',['1996','2007','2014','2024'],1,'Năm 2007; tiếp theo là 2010, 2014, 2024 và 2026.',[2,7]],
+['Cờ “đại kỳ” treo những vật biểu tượng nào của nghề nông?',['Lưới, chài, thuyền','Cày, bừa, gàu sòng, nia','Bút, nghiên, sách','Kiếm, cung, khiên'],1,'Cờ treo tứ linh, tứ nghệ và nhiều nhất là nông cụ như cày, bừa, cuốc, gàu sòng, nia.',[4,5]],
+['Trò chơi dân gian nào được nhắc đến trong lễ hội?',['Đá cầu, đánh đáo','Kéo co, nhảy dây, rồng rắn lên mây','Đua thuyền','Chọi gà'],1,'Kéo co, nhảy dây, rồng rắn lên mây diễn ra trong làng và ven đường đoàn rước.',[4,5]],
+['Loại hình nghệ thuật Trung Bộ được UNESCO ghi danh năm 2017, có “hô hát” trong lễ hội năm 2026?',['Quan họ','Ca trù','Bài chòi','Hát xoan'],2,'Nghệ thuật Bài chòi Trung Bộ được UNESCO ghi danh năm 2017.',[6,10]],
+['Đình Thần Nông được công nhận di tích cấp thành phố năm nào?',['2001','2007','2015','2025'],1,'Năm 2007. Nhà thờ Tiền hiền Phong Lệ được công nhận năm 2025.',[2,9]],
+['Trong phần hội, các tộc họ thi chấm những gì?',['Cờ mục đồng và mâm xôi gà','Thuyền rồng','Bánh chưng','Tranh vẽ'],0,'Chấm cờ mục đồng và mâm xôi gà của các tộc họ.',[2,3]],
+['Tên cũ của làng Phong Lệ là gì?',['Đà Ly','Hội An','Kẻ Chợ','Thanh Hà'],0,'Làng từng tên Đà Ly; năm 1841, thời vua Thiệu Trị, đổi thành Phong Lệ.',[1]],
+['Vị vua nào thuở nhỏ là trẻ chăn trâu, được nhắc khi nói về giới mục đồng?',['Lý Thái Tổ','Đinh Tiên Hoàng','Trần Nhân Tông','Gia Long'],1,'Bài báo nêu Đinh Tiên Hoàng, Lê Đại Hành… là những danh nhân xuất thân mục đồng.',[1]]];
+const B=[[3,'Mục đồng tập sự','Biết lễ hội ở đâu'],[6,'Người cầm cờ','Hiểu nghi thức rước'],[9,'Bạn của Thần Nông','Thuộc truyền thuyết'],[12,'Mục đồng Phong Lệ','Trả lời đúng cả 12 câu']];
+const N=12;let deck=[],qi=0,score=0;
+const badgeSvg=k=>`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2f6b3a"/><circle cx="32" cy="32" r="24" fill="#f2c94c"/><line x1="24" y1="14" x2="24" y2="50" stroke="#4a3426" stroke-width="3"/><path d="M24 14 H${38+k*3} L${34+k*3} 21 L${38+k*3} 28 H24Z" fill="#c8102e"/><text x="44" y="52" font-size="12" font-weight="800" fill="#4a3426" text-anchor="middle">${'★'.repeat(k+1)}</text></svg>`;
+function drawBadges(){const best=store.best||0;$('badges').innerHTML=B.map((b,k)=>`<div class="badge ${best>=b[0]?'got':''}">${badgeSvg(k)}<b>${b[1]}</b><small>${best>=b[0]?'Đã mở khóa':'Cần '+b[0]+' câu đúng'}</small></div>`).join('')}
+function startGame(){deck=Q.map((q,i)=>i).sort(()=>Math.random()-.5).slice(0,N);qi=0;score=0;moveBuf();ask()}
+function moveBuf(){$('buf').style.left=`calc(${score/N} * (100% - 84px))`;$('gs').textContent='Điểm: '+score}
+function ask(){
+  if(qi>=N){const old=store.best||0;if(score>old){store.best=score;save()}drawBadges();
+    const nb=B.filter(b=>score>=b[0]&&old<b[0]).map(b=>b[1]);
+    $('gq').textContent='Hoàn thành';$('gbox').innerHTML=`<p class="q">Em trả lời đúng ${score}/${N} câu!</p><p>${nb.length?'Huy hiệu mới: <b>'+nb.join(', ')+'</b>.':'Chơi lại để mở thêm huy hiệu nhé.'}</p><button class="btn red" id="again">Chơi lại</button>`;$('again').onclick=startGame;return}
+  const q=Q[deck[qi]];const ord=q[1].map((t,i)=>i).sort(()=>Math.random()-.5);
+  $('gq').textContent=`Câu ${qi+1}/${N}`;
+  $('gbox').innerHTML=`<p class="q">${q[0]}</p><div class="opts">${ord.map(i=>`<button class="opt" data-i="${i}">${q[1][i]}</button>`).join('')}</div><div id="ex"></div>`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const ok=+b.dataset.i===q[2];document.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.i===q[2])o.classList.add('ok')});if(!ok)b.classList.add('no');
+    if(ok){score++;moveBuf()}
+    $('ex').innerHTML=`<div class="exp"><b>${ok?'Chính xác!':'Chưa đúng.'}</b> ${q[3]} <span class="src">Nguồn: ${refs(q[4])}</span></div><p><button class="btn" id="nx" style="margin-top:12px">${qi+1<N?'Câu tiếp theo':'Xem kết quả'}</button></p>`;
+    $('nx').onclick=()=>{qi++;ask()};$('nx').focus()});
+}
+drawBadges();startGame();
+
+/* ---------- dictionary ---------- */
+const D=[
+['Mục đồng','Nhân vật','Trẻ chăn trâu. Trong lễ hội, mục đồng được vinh dự “ăn trên ngồi trước”, khiêng kiệu, cầm cờ dẫn đầu đoàn rước.',[1,2,4]],
+['Thần Nông','Tín ngưỡng','Vị thần gắn với nghề nông và đồng ruộng. Dân làng tin thần đi qua ruộng nhà nào thì nhà đó được mùa.',[2,7]],
+['Đình Thần Nông','Địa danh','Nơi tế lễ cầu mưa thuận gió hòa, có từ trước thời vua Thiệu Trị; di tích cấp thành phố năm 2007. Thành phố đang chuẩn bị dự án tu bổ, dự kiến khởi công cuối năm 2026.',[1,2,9]],
+['Cồn Thần','Địa danh','Gò cỏ giữa đồng, nơi đàn vịt bị “dính chân” theo truyền thuyết; về sau là nơi trẻ chăn trâu tụ tập. Năm 2026 báo chí nhắc “khu vực đá thần” ngoài đồng.',[4,6],1],
+['Xóm Đồng','Địa danh','Tên gọi về sau của xóm Cồn, gắn với truyền thuyết Cồn Thần.',[4]],
+['Làng Phong Lệ (Đà Ly)','Địa danh','Tên cũ Đà Ly, đổi thành Phong Lệ năm 1841 thời Thiệu Trị; năm 1896 thời Thành Thái tách thành Phong Lệ Bắc và Phong Lệ Nam (nay là Phong Bắc, Phong Nam). Làng cổ Phong Nam cách trung tâm Đà Nẵng khoảng 12 km về phía tây nam.',[1,3,9]],
+['Nhà thờ Tiền hiền Phong Lệ','Địa danh','Nơi thờ các vị khai lập làng; sân nhà thờ là nơi hát mục đồng, hát tuồng đêm hội. Di tích cấp thành phố năm 2025.',[5,9]],
+['Lễ dạo đồng','Nghi lễ','Mục đồng cầm cờ đi quanh cánh đồng, cầu mùa màng bội thu.',[4,5]],
+['Lễ rước Thần Nông','Nghi lễ','Rước kiệu thần từ Cồn Thần về đình, có cờ, cổ nhạc, chiêng trống.',[2,4]],
+['Lễ an vị thần','Nghi lễ','Sau khi rước về đình, các chư phái tộc lần lượt vào dâng hương.',[3]],
+['Đuốc thiêng','Nghi lễ','Năm 2026, sau lễ ngoài đồng, ngọn đuốc thiêng được thắp lên để rước thần về đình.',[6]],
+['Tam niên nhất lệ','Thuật ngữ','“Ba năm một lệ”: lễ tổ chức ba năm một lần.',[2]],
+['Cờ mục đồng','Vật phẩm','Cờ nhỏ của mục đồng đi đầu đám rước; các tộc họ dự thi “chấm cờ mục đồng”.',[2,4]],
+['Cờ đại kỳ','Vật phẩm','Cờ lớn của tộc họ, cán tre dài khoảng 5 m, ba trai tráng mới khiêng nổi. Nguồn ghi 17 tộc họ, nguồn khác ghi 13.',[4,5],1],
+['Tứ linh','Thuật ngữ','Bốn con vật linh: lân, long (rồng), quy (rùa), phụng (phượng), treo trên cờ đại kỳ.',[4]],
+['Tứ nghệ','Thuật ngữ','Bốn nghề: sĩ, nông, công, thương, treo trên cờ đại kỳ.',[4]],
+['Gàu sòng, nia, “dừng”','Vật phẩm','Nông cụ treo trên cờ. Gàu sòng dùng tát nước, nia là đồ đan tre để phơi, sàng thóc. Nghĩa của “dừng” chưa rõ trong nguồn.',[4],1],
+['Kiệu bốn mái','Vật phẩm','Kiệu rước thần, mái có bốn giao lá, rèm trang trí hoa và đèn; do bốn mục đồng cao đều, khỏe mạnh khiêng.',[4]],
+['Mâm xôi gà','Vật phẩm','Lễ vật của tộc họ, được chấm thi trong phần hội. Nhà nuôi trâu còn sắm hoa quả, gà vịt hoặc đầu heo.',[2,4,5]],
+['Hát mục đồng','Nghệ thuật','Hát mừng mục đồng, tạ ơn Thần Nông. Chưa tìm thấy lời hát công bố trên mạng: cần sưu tầm từ người cao tuổi.',[1,3],1],
+['Hát tuồng','Nghệ thuật','Diễn đêm hội dưới ánh đuốc cùng hát mục đồng.',[4,5]],
+['Bài chòi','Nghệ thuật','Loại hình hát và chơi bài dân gian Trung Bộ, UNESCO ghi danh năm 2017. Có “hô hát bài chòi” trong lễ hội năm 2026.',[6,10]],
+['Hò đối đáp','Nghệ thuật','Hát đối đáp giữa hai bên, có trong phần hội năm 2026.',[7]],
+['Kéo co, nhảy dây, rồng rắn lên mây','Trò chơi','Trò chơi tổ chức trong làng và ven đường đoàn rước.',[4,5]],
+['Bắt vịt, bắt cá bằng nơm','Trò chơi','Hội thi trong lễ hội năm 2026, tái hiện sinh hoạt làng quê.',[7]],
+['Cụ Ngô Viêm','Nhân vật','Sinh năm 1923, từng tham gia lễ rước năm 1936, theo báo Nhân Dân năm 2011.',[1]],
+['Bùi Văn Tiếng','Nhân vật','Chủ tịch Hội Khoa học Lịch sử Đà Nẵng; nhận định lễ hội có thông điệp tiến bộ về quyền trẻ em.',[8]]];
+const CATS=['Tất cả',...new Set(D.map(d=>d[1])),'Cần kiểm chứng'];let cat='Tất cả';
+$('cats').innerHTML=CATS.map(c=>`<button class="chip ${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('');
+const hl=(t,k)=>{if(!k)return t;const f=fold(t),kk=fold(k);let o='',i=0,j;while((j=f.indexOf(kk,i))>=0){o+=t.slice(i,j)+'<mark>'+t.slice(j,j+k.length)+'</mark>';i=j+k.length}return o+t.slice(i)};
+function renderD(){const k=$('kw').value.trim();const kk=fold(k);
+  const r=D.filter(d=>(cat==='Tất cả'||d[1]===cat||(cat==='Cần kiểm chứng'&&d[4]))&&(!kk||fold(d[0]+' '+d[2]+' '+d[1]).includes(kk)));
+  $('cards').innerHTML=r.length?r.map(d=>`<article class="entry"><div class="cat">${d[1]} ${d[4]?'<span class="chk">Cần kiểm chứng</span>':''}</div><h3>${hl(d[0],k)}</h3><p>${hl(d[2],k)}</p><div class="src">Nguồn: ${refs(d[3])}</div></article>`).join(''):`<div class="empty">Chưa có mục nào khớp “${esc(k)}”. Em có thể đóng góp tư liệu ở bên dưới.</div>`;
+  document.querySelectorAll('#cats .chip').forEach(b=>b.classList.toggle('on',b.dataset.c===cat))}
+$('cats').onclick=e=>{const b=e.target.closest('.chip');if(b){cat=b.dataset.c;renderD()}};$('kw').oninput=renderD;renderD();
+
+/* contributions */
+const pad=n=>String(n).padStart(2,'0');const today=()=>{const d=new Date();return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()};
+$('cd').value=today();store.c=store.c||[];
+function renderC(){$('clist').innerHTML='';store.c.forEach((c,i)=>{const a=document.createElement('article');a.className='entry';const h=document.createElement('h3');h.textContent=c.n;const p=document.createElement('p');p.textContent=c.t;const s=document.createElement('div');s.className='src';s.textContent=(c.w?'Người cung cấp: '+c.w+' · ':'')+'Ghi ngày '+c.d;const x=document.createElement('button');x.className='chip';x.textContent='Xóa';x.style.marginTop='8px';x.onclick=()=>{store.c.splice(i,1);save();renderC()};a.append(h,p,s,x);$('clist').append(a)})}
+$('cf').onsubmit=e=>{e.preventDefault();const d=$('cd').value.trim();if(d&&!/^\d{2}\/\d{2}\/\d{4}$/.test(d)){$('cd').setCustomValidity('Nhập ngày theo dạng dd/mm/yyyy');$('cd').reportValidity();return}$('cd').setCustomValidity('');
+  store.c.unshift({n:$('cn').value.trim(),w:$('cw').value.trim(),t:$('ct').value.trim(),d:d||today()});save();renderC();$('cf').reset();$('cd').value=today()};
+$('cd').oninput=()=>$('cd').setCustomValidity('');
+$('ccopy').onclick=async()=>{const txt=store.c.map(c=>`${c.n}\n${c.t}\n${c.w?'Người cung cấp: '+c.w+'\n':''}Ngày ghi: ${c.d}`).join('\n\n');try{await navigator.clipboard.writeText(txt||'(chưa có đóng góp)');$('ccopy').textContent='Đã sao chép'}catch(e){$('ccopy').textContent='Không sao chép được'}setTimeout(()=>$('ccopy').textContent='Sao chép tất cả',1800)};
+renderC();
+
+/* ---------- chatbot ---------- */
+const A=[
+[['o dau','dia diem','lang nao','phuong',' xa ','to chuc o'],'Lễ hội diễn ra ở làng Phong Lệ, nay thuộc phường Hòa Xuân, TP Đà Nẵng (trước đây là thôn Phong Nam, xã Hòa Châu, huyện Hòa Vang). Các điểm chính: Đình Thần Nông, Cồn Thần, cánh đồng làng và Nhà thờ Tiền hiền.',[2,6,7]],
+[['may nam','chu ky','bao lau','tam nien','hang nam','mot lan'],'Ngày xưa theo lệ “tam niên nhất lệ”, ba năm một lần, sau giãn thành 6 năm rồi 12 năm. Từ khi phục dựng, lễ hội được tổ chức các năm 2007, 2010, 2014, 2024 và 2026. Chu kỳ hiện nay các nguồn chưa thống nhất, em nên hỏi thêm địa phương.',[2,4,6,7]],
+[['khi nao','thang may','ngay nao','thoi gian','luc nao','am lich'],'Theo lãnh đạo phường Hòa Xuân, lễ hội tổ chức vào mùng 1 tháng 4 âm lịch, sau vụ đông xuân. Năm 2026 diễn ra ngày 16 và 17/5 dương lịch. Lưu ý: có nguồn ghi mùng 4/4 hoặc 19 và 20/3 âm lịch.',[1,5,6,7]],
+[['muc dong la','nghia','la gi','tre chan trau'],'“Mục đồng” là trẻ chăn trâu. Trong lễ hội, các em được “ăn trên ngồi trước”, cầm cờ dẫn đầu và khiêng kiệu rước thần.',[1,2]],
+[['nguon goc','truyen thuyet','su tich','con than','vit','vi sao'],'Tương truyền giữa đồng có gò cỏ, đàn vịt đi qua bị dính chân nên dân làng gọi là Cồn Thần. Trẻ chăn trâu vào tìm trâu lạc lại bình an, nên đây thành nơi mục đồng tụ tập. Dân làng tin mục đồng chơi thân với Thần Nông, từ đó có lễ rước mục đồng.',[1,2,4]],
+[['dao dong','y nghia dao','di quanh dong'],'Lễ dạo đồng: các mục đồng cầm cờ đi quanh cánh đồng, thể hiện ước nguyện mùa màng bội thu. Dân làng tin thần đi qua ruộng nhà nào thì nhà đó gặp may.',[2,4]],
+[['ruoc','kieu','than nong ve'],'Thần Nông được rước bằng kiệu bốn mái do bốn mục đồng khiêng, từ Cồn Thần về Đình Thần Nông. Cờ mục đồng đi đầu, rồi cờ các tộc họ, cổ nhạc, chiêng trống.',[2,4]],
+[['than nong','vi than','tho ai'],'Thần Nông là vị thần của nghề nông, đồng ruộng, nền văn minh lúa nước. Dân làng cầu thần cho mưa thuận gió hòa, mùa màng bội thu.',[2,7]],
+[['dinh','di tich','xay','cong nhan'],'Đình Thần Nông có từ trước thời vua Thiệu Trị, là di tích lịch sử văn hóa cấp thành phố từ năm 2007. Thành phố đang chuẩn bị dự án tu bổ, dự kiến khởi công cuối năm 2026.',[1,2,9]],
+[['tro choi','choi gi','keo co','nhay day','bat vit'],'Trò chơi dân gian gồm kéo co, nhảy dây, rồng rắn lên mây; năm 2026 có thêm bắt vịt, bắt cá bằng nơm, đánh trống và trẻ em cưỡi trâu, chơi đèn lồng.',[4,6,7]],
+[['bai choi','ho hat','ho doi dap','unesco'],'Năm 2026, lễ hội có hô hát bài chòi và hò đối đáp. Nghệ thuật Bài chòi Trung Bộ được UNESCO ghi danh là di sản văn hóa phi vật thể đại diện của nhân loại năm 2017.',[6,7,10]],
+[['hat muc dong','loi hat','dieu hat','tuong','hat gi'],'Đêm hội có hát mục đồng và hát tuồng dưới ánh đuốc, mừng mục đồng và tạ ơn Thần Nông. Lời các bài hát mục đồng chưa được công bố trên mạng, nhóm em có thể ghi âm từ người cao tuổi.',[1,3,4]],
+[['le vat','cung gi','xoi','do cung','mam'],'Các tộc họ dâng mâm xôi gà (được chấm thi). Nhà nuôi trâu sắm hoa quả, mâm xôi, gà vịt hoặc đầu heo, người được chọn đội lên đầu theo đám rước.',[2,4,5]],
+[[' co ','dai ky','tu linh','tu nghe'],'Cờ mục đồng đi đầu đoàn rước. Cờ đại kỳ của các tộc họ cán tre dài khoảng 5 m, treo tứ linh (lân, long, quy, phụng), tứ nghệ (sĩ, nông, công, thương) và nông cụ như cày, bừa, gàu sòng, nia.',[4,5]],
+[['1936','gian doan','phuc dung','lich su','lan cuoi'],'Lễ hội tổ chức lần cuối năm 1936, gián đoạn hơn 70 năm, được phục dựng năm 2007, rồi 2010, 2014, 2024 và 2026. Cụ Ngô Viêm (sinh 1923) từng dự lễ năm 1936.',[1,2,7]],
+[['ten cu','da ly','lang co','phong nam'],'Làng tên cũ là Đà Ly, đổi thành Phong Lệ năm 1841 thời Thiệu Trị; năm 1896 tách thành Phong Lệ Bắc và Phong Lệ Nam (nay Phong Bắc, Phong Nam).',[1,9]],
+[['gia tri','tre em','quyen','binh dang','bao ton'],'Các nhà nghiên cứu đánh giá lễ hội có giá trị lịch sử, văn hóa, giáo dục và nhân văn, mang thông điệp tiến bộ về quyền trẻ em. Phường Hòa Xuân đề xuất bảo tồn không gian văn hóa “làng trong phố, phố trong làng”.',[8]]];
+const SUG=['Lễ hội tổ chức ở đâu?','Mấy năm tổ chức một lần?','Nghi thức dạo đồng có ý nghĩa gì?','Có những trò chơi gì?','Nguồn gốc Cồn Thần?','Lễ vật gồm những gì?'];
+function say(t,who,r){const m=document.createElement('div');m.className='msg '+who;m.textContent=t;if(r){const s=document.createElement('span');s.className='src';s.innerHTML='Nguồn: '+refs(r);m.append(s)}$('log').append(m);$('log').scrollTop=$('log').scrollHeight}
+function answer(q){const f=' '+fold(q)+' ';let best=null,bs=0;A.forEach(a=>{let s=0;a[0].forEach(k=>{if(f.includes(k))s+=k.length});if(s>bs){bs=s;best=a}});
+  if(best)say(best[1],'bot',best[2]);else say('Mình chưa có thông tin cho câu này trong tư liệu. Em thử hỏi về địa điểm, thời gian, chu kỳ, nguồn gốc, nghi thức rước, trò chơi, bài chòi, lễ vật hoặc lịch sử phục dựng nhé.','bot')}
+say('Chào em! Mình là trợ lý Mục đồng. Em muốn biết gì về Lễ hội Mục đồng làng Phong Lệ?','bot');
+$('sugg').innerHTML=SUG.map(s=>`<button class="chip" type="button">${s}</button>`).join('');
+$('sugg').onclick=e=>{const b=e.target.closest('.chip');if(b){say(b.textContent,'me');answer(b.textContent)}};
+$('chatf').onsubmit=e=>{e.preventDefault();const v=$('ci').value.trim();if(!v)return;say(v,'me');answer(v);$('ci').value=''};
+}
+</script>
+</body>
+</html>
