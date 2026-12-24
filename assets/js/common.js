@@ -41,7 +41,7 @@ const here = (location.pathname.split('/').pop() || 'index.html');
 const logo = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f2c94c"/><line x1="13" y1="8" x2="13" y2="33" stroke="#4a3426" stroke-width="2.6"/><path d="M13 8 H30 L26 13.5 L30 19 H13Z" fill="#c8102e"/><path d="M8 30 Q20 24 32 30" stroke="#2f6b3a" stroke-width="3" fill="none"/></svg>';
 const header = document.createElement('header');
 header.className = 'top';
-header.innerHTML = `<div class="bar"><a class="brand" href="index.html">${logo}<span>Mục đồng Phong Lệ</span></a>
+header.innerHTML = `<div class="bar"><a class="brand" href="index.html">${logo}<span>Mục đồng Phong Lệ<small>Di sản lễ hội · Đà Nẵng</small></span></a>
 <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Mục lục</button>
 <nav class="menu" id="menu" aria-label="Các trang">${PAGES.slice(1).map(p => `<a href="${p[0]}"${p[0] === here ? ' aria-current="page"' : ''}>${p[1]}</a>`).join('')}</nav></div>`;
 document.body.prepend(header);
@@ -55,14 +55,57 @@ const idx = PAGES.findIndex(p => p[0] === here);
 const pagerHost = document.querySelector('[data-pager]');
 if (pagerHost && idx >= 0) {
   const prev = PAGES[idx - 1], next = PAGES[idx + 1];
-  pagerHost.innerHTML = `<nav class="pager" aria-label="Chuyển trang">${prev ? `<a href="${prev[0]}">‹ ${prev[1]}</a>` : '<span></span>'}${next ? `<a href="${next[0]}">${next[1]} ›</a>` : ''}</nav>`;
+  pagerHost.innerHTML = `<nav class="pager" aria-label="Chuyển trang">${prev ? `<a href="${prev[0]}"><small>‹ Trang trước</small><span>${prev[1]}</span></a>` : '<span></span>'}${next ? `<a class="nx" href="${next[0]}"><small>Trang tiếp ›</small><span>${next[1]}</span></a>` : ''}</nav>`;
 }
 const footer = document.createElement('footer');
-footer.innerHTML = `<div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px">
-<div><b style="font-family:'Baloo 2';font-size:22px">Lễ hội Mục đồng làng Phong Lệ</b><p style="margin:6px 0">Sản phẩm dự thi của học sinh. Nội dung tổng hợp từ báo chí và bài nghiên cứu, có ghi nguồn từng mục. Tranh minh họa do AI vẽ, không phải ảnh tư liệu.</p></div>
-<div><b>Các trang</b><p style="margin:6px 0;line-height:1.9">${PAGES.map(p => `<a href="${p[0]}">${p[1]}</a>`).join(' · ')}</p></div>
-<div><b>Nhóm thực hiện</b><p style="margin:6px 0">Xem và điền thông tin tại trang <a href="ve-du-an.html">Về dự án</a>.</p></div></div>`;
+const col = (t, list) => `<div><h4>${t}</h4><ul>${list.map(p => `<li><a href="${p[0]}">${p[1]}</a></li>`).join('')}</ul></div>`;
+footer.innerHTML = `<div class="fgrid">
+<div><div class="fbrand">${logo}<span>Lễ hội Mục đồng<br>làng Phong Lệ</span></div><p style="margin:0 0 12px;max-width:44ch">Website tư liệu số về lễ hội dân gian của trẻ chăn trâu làng Phong Lệ, phường Hòa Xuân, Đà Nẵng. Sản phẩm dự thi của học sinh; mọi thông tin đều ghi nguồn, chỗ các nguồn còn khác nhau được đánh dấu “Cần kiểm chứng”.</p><p style="margin:0;font-size:13.5px;color:#a9a390">Tranh minh họa do AI vẽ, không phải ảnh tư liệu.</p></div>
+${col('Tìm hiểu', PAGES.slice(0, 6))}${col('Trải nghiệm', PAGES.slice(6, 9))}${col('Tư liệu', PAGES.slice(9).concat([['nguon.html#kiem-chung', 'Điểm cần kiểm chứng']]))}
+</div><div class="fbottom"><span>© ${new Date().getFullYear()} Nhóm thực hiện dự án · Thông tin nhóm tại trang <a href="ve-du-an.html">Về dự án</a></span><span>${MD.S.length} nguồn tham khảo · Cập nhật 24/12/2026</span></div>`;
 document.body.append(footer);
+
+/* ---------- polish: reading progress, header shadow, back-to-top, in-page nav, reveal ---------- */
+const bar = document.createElement('div'); bar.className = 'progress'; bar.setAttribute('aria-hidden', 'true');
+const up = document.createElement('button'); up.className = 'totop'; up.type = 'button'; up.setAttribute('aria-label', 'Lên đầu trang'); up.textContent = '↑';
+up.onclick = () => scrollTo({ top: 0 });
+document.body.append(bar, up);
+const onScroll = () => {
+  const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+  bar.style.width = (max > 0 ? h.scrollTop / max * 100 : 0) + '%';
+  header.classList.toggle('scrolled', h.scrollTop > 8);
+  up.classList.toggle('show', h.scrollTop > 700);
+  const t = document.querySelector('.toc');
+  if (t && h.scrollTop < 200) { t.querySelectorAll('a.on').forEach(a => a.classList.remove('on')); t.firstChild.scrollLeft = 0; }
+};
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const setTop = () => document.documentElement.style.setProperty('--toph', header.offsetHeight + 'px');
+setTop(); addEventListener('resize', setTop);
+
+const slug = t => fold(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const heads = [...document.querySelectorAll('main .band h2')].filter(h => !h.closest('.cta-band'));
+const hero = document.querySelector('.phero');
+if (heads.length >= 3 && hero && here !== 'index.html') {
+  heads.forEach(h => { if (!h.id) h.id = slug(h.textContent); });
+  const toc = document.createElement('nav');
+  toc.className = 'toc'; toc.setAttribute('aria-label', 'Trên trang này');
+  toc.innerHTML = `<div class="wrap"><b>Trên trang này</b>${heads.map(h => `<a href="#${h.id}">${esc(h.textContent)}</a>`).join('')}</div>`;
+  hero.after(toc);
+  if ('IntersectionObserver' in window) {
+    const links = [...toc.querySelectorAll('a')];
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
+      const on = toc.querySelector('a.on'), w = toc.firstChild; if (on) w.scrollLeft = on.offsetLeft - w.clientWidth / 2 + on.offsetWidth / 2;
+    }), { rootMargin: '-30% 0px -60% 0px' });
+    heads.forEach(h => io.observe(h));
+  }
+}
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const els = document.querySelectorAll('main .band .wrap > *:not([data-pager]), .stats');
+  const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(el => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('rv'); ro.observe(el); } });
+}
 
 /* ---------- chatbot (floating on every page, inline where #chat-inline exists) ---------- */
 function buildChat(host, compact) {
@@ -105,7 +148,8 @@ if (inline) buildChat(inline, false);
 else {
   const fab = document.createElement('button');
   fab.className = 'fab'; fab.type = 'button'; fab.setAttribute('aria-expanded', 'false');
-  fab.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z" fill="#fff"/></svg>Hỏi Mục đồng';
+  fab.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z" fill="#fff"/></svg><span>Hỏi Mục đồng</span>';
+  fab.setAttribute('aria-label', 'Hỏi Mục đồng');
   const pop = document.createElement('div');
   pop.className = 'chat chatpop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Hỏi Mục đồng');
   document.body.append(pop, fab);
