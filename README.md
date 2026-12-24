@@ -7,7 +7,7 @@ Xem trực tuyến: https://dangthanhphuoc.github.io/lehoimucdong/
 ## Các trang
 | Trang | Nội dung |
 |---|---|
-| `index.html` | Trang chủ: giới thiệu, số liệu chính, ô dẫn tới các chuyên mục |
+| `index.html` | Trang chủ: ảnh bìa toàn màn hình, dải số liệu, 4 điểm đặc biệt, các mốc lịch sử, ô dẫn tới các chuyên mục |
 | `nguon-goc.html` | Truyền thuyết Cồn Thần, làng Phong Lệ, Đình Thần Nông, dòng thời gian, ý nghĩa |
 | `nghi-le.html` | Diễn trình, vai trò trùm mục, lời xướng, cờ, kiệu, lễ vật, lễ hội xưa và nay |
 | `phan-hoi.html` | Trò chơi dân gian, bài chòi, hò đối đáp, đêm hát mục đồng |
@@ -17,9 +17,16 @@ Xem trực tuyến: https://dangthanhphuoc.github.io/lehoimucdong/
 | `tu-dien.html` | Từ điển sống, tìm kiếm không dấu, đóng góp tư liệu |
 | `goc-hoc-tap.html` | Phiếu học tập, câu hỏi phỏng vấn bô lão, cách kiểm chứng, ý tưởng dự án |
 | `nguon.html` | 17 nguồn tham khảo và các điểm cần kiểm chứng |
-| `ve-du-an.html` | Mục tiêu, công nghệ, thông tin nhóm thực hiện |
+| `ve-du-an.html` | Số liệu dự án (đếm tự động), mục tiêu, 5 bước xử lý tư liệu, các phân hệ, nguyên tắc, hướng phát triển, nhóm thực hiện |
+| `404.html` | Trang báo lỗi khi gõ sai đường dẫn |
 
 Mọi trang có menu chung và nút "Hỏi Mục đồng" (chatbot Việt/Anh) ở góc phải.
+
+## Giao diện
+- Chữ tiêu đề Playfair Display, chữ thường Be Vietnam Pro (đều hỗ trợ tiếng Việt).
+- Màu xanh lá đậm, vàng rơm và đỏ cờ; họa tiết sóng nước mảnh làm nền.
+- Trang có nhiều mục tự hiện thanh "Trên trang này" để nhảy nhanh; có thanh tiến độ đọc và nút lên đầu trang.
+- Có chế độ tối theo cài đặt máy, tôn trọng cài đặt giảm chuyển động, có thẻ chia sẻ (Open Graph) khi gửi link qua Zalo, Facebook.
 
 ## Cấu trúc thư mục
 - `assets/css/site.css`: giao diện chung.

@@ -11,3 +11,9 @@ if ($('chants')) {
 if ($('hist')) $('hist').innerHTML = H.map(h => `<li><span class="y">${h[0]}</span><p>${h[1]} <span class="src">${refs(h[2])}</span></p></li>`).join('');
 if ($('srcs')) $('srcs').innerHTML = S.map(s => `<li>${esc(s[0])}. <a href="${s[1]}" target="_blank" rel="noopener">${esc(s[1].replace(/https?:\/\//, ''))}</a></li>`).join('');
 }
+/* Home page: short version of the history timeline. */
+if (window.MDU.$('mini-tl')) {
+  const { H } = window.MD, { $, refs } = window.MDU;
+  const pick = ['1404', '1838', '1936', '2007', '2024', '2026'];
+  $('mini-tl').innerHTML = H.filter(h => pick.includes(h[0])).map(h => `<li><b>${h[0]}</b><p>${h[1].split(/(?<=\.)\s/)[0]} <span class="src">${refs(h[2])}</span></p></li>`).join('');
+}
