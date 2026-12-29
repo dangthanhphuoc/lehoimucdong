@@ -1,0 +1,148 @@
+// NỘI DUNG BÀI HỌC – sửa chữ ở đây. nguon: 'SGK' = có trong mục 2 hoặc Hình 14.1; 'Mở rộng' = bổ sung thêm.
+const KHU = {
+  tay: { ten: 'Phía tây', phu: 'Đồi núi', mau: '#c65a2e',
+    mota: 'Đồi núi chiếm phía tây, dựa lưng vào dãy Trường Sơn Bắc. Đất chủ yếu là feralit.',
+    y: [
+      ['Địa hình, đất', 'Đồi núi, nhiều đỉnh cao như Pu Xai Lai Leng (2 711 m), Rào Cỏ (2 235 m). Đất feralit là chủ yếu.', 'nui'],
+      ['Khí hậu', 'Phân hoá theo độ cao. Trường Sơn Bắc chắn gió tây nam đầu mùa hạ, gây hiệu ứng phơn khô nóng cho sườn đông.', 'khihau'],
+      ['Nguồn nước', 'Đầu nguồn các sông Mã, Cả, Gianh. Sông ngắn, dốc nên có giá trị thuỷ điện. Có suối khoáng Sơn Kim, Suối Bang, Thanh Tân.', 'song'],
+      ['Sinh vật', 'Rừng nhiệt đới ẩm và rừng cận nhiệt đới, có gỗ quý lim, táu. Rừng đầu nguồn giảm lũ. Nhiều vườn quốc gia.', 'rung'],
+      ['Khoáng sản', 'Thiếc Quỳ Hợp, đá quý Quỳ Châu, vàng Pu Phen, đá vôi.', 'khoang']
+    ],
+    kt: ['Lâm nghiệp', 'Cây công nghiệp lâu năm', 'Chăn nuôi gia súc lớn', 'Thuỷ điện', 'Khai khoáng', 'Du lịch sinh thái'],
+    vi: [105.0, 19.0], xa: 27, goc: -0.35 },
+  giua: { ten: 'Ở giữa', phu: 'Đồng bằng chuyển tiếp', mau: '#6f9a3a',
+    mota: 'Dải đồng bằng nhỏ hẹp chuyển tiếp từ đồi núi ra biển. Đất phù sa là chủ yếu, ven biển có cồn cát.',
+    y: [
+      ['Địa hình, đất', 'Đồng bằng hẹp dần về phía nam. Đất phù sa bên trong, cồn cát chạy dọc bờ biển.', 'dat'],
+      ['Khí hậu', 'Nhiệt đới ẩm gió mùa, có một mùa đông lạnh. Đầu mùa hạ chịu gió phơn khô nóng.', 'khihau'],
+      ['Nguồn nước', 'Hạ lưu các sông cấp nước tưới. Hồ Kẻ Gỗ, hồ Bến En phục vụ thuỷ lợi, nuôi cá và du lịch.', 'song'],
+      ['Sinh vật', 'Rừng phòng hộ ven biển chắn gió, chắn cát, giảm nhẹ thiên tai.', 'rung'],
+      ['Khoáng sản', 'Crôm Cổ Định, sắt Thạch Khê, ti-tan ven biển, đá vôi, sét và cao lanh.', 'khoang']
+    ],
+    kt: ['Trồng lúa', 'Lạc, vừng trên đất cát', 'Chăn nuôi lợn, gia cầm', 'Vật liệu xây dựng', 'Công nghiệp, đô thị'],
+    vi: [106.05, 18.7], xa: 24, goc: 0.35 },
+  dong: { ten: 'Phía đông', phu: 'Biển, thềm lục địa, đảo', mau: '#1d86a8',
+    mota: 'Vùng biển rộng, bờ biển kéo dài, có đảo, đầm phá, vũng vịnh và bãi tắm đẹp.',
+    y: [
+      ['Địa hình', 'Thềm lục địa và các đảo: hòn Mê, Cồn Cỏ.', 'bien'],
+      ['Đầm phá, vũng vịnh', 'Phá Tam Giang – Cầu Hai, vịnh Vũng Áng, vịnh Chân Mây.', 'bien'],
+      ['Bãi tắm', 'Sầm Sơn, Cửa Lò, Thiên Cầm, Nhật Lệ, Lăng Cô.', 'bien'],
+      ['Sinh vật biển', 'Nhiều bãi cá, bãi tôm trong vịnh Bắc Bộ.', 'bien']
+    ],
+    kt: ['Đánh bắt hải sản', 'Nuôi trồng thuỷ sản', 'Cảng biển', 'Du lịch biển, đảo'],
+    vi: [106.75, 18.2], xa: 27, goc: 0.7 }
+};
+const LOP = [
+  ['nui', 'Dãy núi, đỉnh núi', 1], ['song', 'Sông, hồ, nước khoáng', 1], ['rung', 'Rừng, vườn quốc gia', 1],
+  ['khoang', 'Khoáng sản', 0], ['bien', 'Biển, đảo, bãi tắm', 1], ['khihau', 'Khí hậu: hai loại gió', 0],
+  ['kinhte', 'Hoạt động kinh tế', 0], ['ranh', 'Tỉnh, thành phố, cửa khẩu', 0]
+];
+// [lớp, biểu tượng, tên, kinh độ, vĩ độ, mô tả, nguồn, khu]
+const DIEM = [
+  ['nui','dinh','Pu Xai Lai Leng · 2 711 m',104.18,19.21,'Đỉnh cao nhất ghi trên Hình 14.1, nằm ở phía tây Nghệ An.','SGK','tay'],
+  ['nui','dinh','Rào Cỏ · 2 235 m',105.43,18.17,'Đỉnh núi trên biên giới phía tây Hà Tĩnh.','SGK','tay'],
+  ['nui','dinh','Hoành Sơn · 1 044 m',106.36,17.98,'Dãy núi đâm ngang ra biển, giữa Hà Tĩnh và Quảng Trị.','SGK','tay'],
+  ['nui','dinh','Động Ngại · 1 774 m',107.18,16.34,'Đỉnh núi phía tây thành phố Huế.','SGK','tay'],
+  ['nui','dinh','Bạch Mã · 1 444 m',107.86,16.19,'Dãy Bạch Mã là ranh giới phía nam của vùng.','SGK','tay'],
+  ['nui','day','Dãy Trường Sơn Bắc',105.72,17.9,'Dãy núi chạy dọc phía tây của vùng, chắn gió tây nam.','SGK','tay'],
+  ['nui','day','Dãy Tam Điệp',105.66,20.24,'Ranh giới tự nhiên phía bắc, giáp Đồng bằng sông Hồng.','SGK','tay'],
+  ['song','ten','Sông Mã',105.4,20.31,'Chảy ra cửa Hới. Thượng nguồn dốc, có giá trị thuỷ điện; hạ lưu tưới cho đồng bằng Thanh Hoá.','SGK','tay'],
+  ['song','ten','Sông Cả',105.4,18.73,'Sông lớn của Nghệ An, đổ ra cửa Hội.','SGK','giua'],
+  ['song','ten','Sông Con',105.4,19.36,'Nhánh của sông Cả ở phía bắc Nghệ An.','SGK','tay'],
+  ['song','ten','Sông Gianh',106.18,17.82,'Đổ ra cửa Gianh. Sông ngắn, dốc.','SGK','giua'],
+  ['song','ten','Sông Bến Hải',106.92,16.95,'Sông ngắn ở phía bắc Quảng Trị trước đây.','SGK','giua'],
+  ['song','ten','Sông Bồ',107.38,16.47,'Chảy về phá Tam Giang ở Huế.','SGK','giua'],
+  ['song','ho','Hồ Kẻ Gỗ',105.92,18.18,'Hồ ở Hà Tĩnh: thuỷ lợi, nuôi trồng thuỷ sản và du lịch.','SGK','giua'],
+  ['song','ho','Hồ Bến En',105.53,19.61,'Hồ nằm trong Vườn quốc gia Bến En, Thanh Hoá.','SGK','giua'],
+  ['song','khoangnuoc','Nước khoáng Sơn Kim',105.2,18.43,'Nguồn nước khoáng ở Hà Tĩnh, có giá trị công nghiệp và du lịch.','SGK','tay'],
+  ['song','khoangnuoc','Nước khoáng Suối Bang',106.66,17.06,'Nguồn nước khoáng ở Quảng Trị.','SGK','tay'],
+  ['song','khoangnuoc','Nước khoáng Thanh Tân',107.26,16.5,'Nguồn nước khoáng ở thành phố Huế.','SGK','tay'],
+  ['rung','vqg','Vườn quốc gia Bến En',105.48,19.55,'Vườn quốc gia ở Thanh Hoá.','SGK','tay'],
+  ['rung','vqg','Vườn quốc gia Pù Mát',104.65,18.95,'Vườn quốc gia thuộc vùng lõi khu dự trữ sinh quyển Miền Tây Nghệ An.','SGK','tay'],
+  ['rung','vqg','Khu dự trữ sinh quyển Miền Tây Nghệ An',104.45,19.08,'Khu dự trữ sinh quyển thế giới, cơ sở phát triển du lịch sinh thái.','SGK','tay'],
+  ['rung','vqg','Vườn quốc gia Vũ Quang',105.36,18.27,'Vườn quốc gia ở phía tây Hà Tĩnh.','SGK','tay'],
+  ['rung','vqg','Vườn quốc gia Phong Nha – Kẻ Bàng',106.17,17.53,'Nổi tiếng với núi đá vôi và hang động, trong đó có động Phong Nha.','SGK','tay'],
+  ['rung','vqg','Vườn quốc gia Bạch Mã',107.8,16.15,'Rừng trên dãy Bạch Mã, phía nam thành phố Huế.','SGK','tay'],
+  ['khoang','cr','Crôm, ni-ken Cổ Định',105.62,19.78,'Mỏ crôm ở Thanh Hoá, thuộc nhóm khoáng sản trữ lượng lớn của vùng.','SGK','giua'],
+  ['khoang','dq','Đá quý Quỳ Châu',105.14,19.56,'Đá quý ở phía tây Nghệ An.','SGK','tay'],
+  ['khoang','sn','Thiếc Quỳ Hợp',105.03,19.44,'Mỏ thiếc ở Nghệ An, thuộc nhóm trữ lượng lớn.','SGK','tay'],
+  ['khoang','au','Vàng Pu Phen',104.6,19.3,'Điểm vàng ở phía tây Nghệ An.','SGK','tay'],
+  ['khoang','dv','Đá vôi Yên Duyên',105.85,20.12,'Đá vôi phía bắc Thanh Hoá, nguyên liệu sản xuất xi măng.','SGK','giua'],
+  ['khoang','dv','Đá vôi Hoàng Mai',105.6,19.3,'Đá vôi ở Nghệ An, nguyên liệu sản xuất xi măng.','SGK','giua'],
+  ['khoang','dv','Đá vôi Quảng Trị',106.14,17.43,'Khối đá vôi khu vực Phong Nha – Kẻ Bàng.','SGK','tay'],
+  ['khoang','mn','Man-gan Núi Thành',105.57,18.7,'Mỏ man-gan ở Nghệ An.','SGK','giua'],
+  ['khoang','fe','Sắt Thạch Khê',105.91,18.4,'Mỏ sắt ở Hà Tĩnh, nằm sát biển, trữ lượng lớn.','SGK','giua'],
+  ['khoang','ti','Ti-tan ven biển Hà Tĩnh',106.1,18.23,'Ti-tan nằm trong cát ven biển.','SGK','giua'],
+  ['khoang','cl','Sét, cao lanh Cồn Cùng',106.79,17.09,'Nguyên liệu cho gốm sứ, vật liệu xây dựng.','SGK','giua'],
+  ['khoang','ti','Ti-tan Phú Vang',107.75,16.46,'Ti-tan ven biển thành phố Huế.','SGK','giua'],
+  ['bien','bt','Bãi tắm Sầm Sơn',105.91,19.74,'Bãi tắm ở Thanh Hoá.','SGK','dong'],
+  ['bien','bt','Bãi tắm Cửa Lò',105.74,18.84,'Bãi tắm ở Nghệ An.','SGK','dong'],
+  ['bien','bt','Bãi tắm Thiên Cầm',106.19,18.28,'Bãi tắm ở Hà Tĩnh.','SGK','dong'],
+  ['bien','bt','Bãi tắm Nhật Lệ',106.69,17.52,'Bãi tắm ở phía bắc Quảng Trị (Quảng Bình trước đây).','SGK','dong'],
+  ['bien','bt','Bãi tắm Lăng Cô',108.1,16.27,'Bãi tắm ở phía nam thành phố Huế.','SGK','dong'],
+  ['bien','dao','Hòn Mê',105.95,19.37,'Đảo ngoài khơi Thanh Hoá.','SGK','dong'],
+  ['bien','dao','Đảo Cồn Cỏ',107.34,17.16,'Đảo ngoài khơi Quảng Trị.','SGK','dong'],
+  ['bien','dao','Hòn Sơn Dương',106.57,18.13,'Đảo nhỏ ngoài khơi Hà Tĩnh.','SGK','dong'],
+  ['bien','dao','Đảo Yến',106.6,17.9,'Đảo nhỏ gần cửa Gianh.','SGK','dong'],
+  ['bien','ho','Phá Tam Giang – Cầu Hai',107.68,16.49,'Hệ đầm phá ở Huế, thuận lợi nuôi trồng thuỷ sản và du lịch.','SGK','dong'],
+  ['bien','vinh','Vịnh Vũng Áng',106.42,18.14,'Vũng vịnh thuận lợi xây dựng cảng biển.','SGK','dong'],
+  ['bien','vinh','Vịnh Chân Mây',107.98,16.34,'Vũng vịnh thuận lợi xây dựng cảng biển.','SGK','dong'],
+  ['bien','ca','Bãi cá, bãi tôm',106.5,19.6,'Nguồn lợi hải sản trong vịnh Bắc Bộ.','SGK','dong'],
+  ['bien','ca','Bãi cá, bãi tôm',106.75,18.55,'Nguồn lợi hải sản trong vịnh Bắc Bộ.','SGK','dong'],
+  ['bien','ca','Bãi cá, bãi tôm',107.2,17.5,'Ngư trường gần đảo Cồn Cỏ.','SGK','dong'],
+  ['bien','ca','Bãi cá, bãi tôm',107.95,16.75,'Ngư trường ngoài khơi thành phố Huế.','SGK','dong'],
+  ['kinhte','rg','Lâm nghiệp',104.95,20.35,'Đồi núi rộng, đất feralit và khí hậu nóng ẩm giúp cây rừng phát triển. Trồng rừng còn giữ đất, giảm lũ cho hạ lưu.','SGK','tay'],
+  ['kinhte','cp','Chè, cà phê',105.33,19.27,'Đất feralit trên đồi thoát nước tốt, hợp với cây công nghiệp lâu năm.','Mở rộng','tay'],
+  ['kinhte','cp','Cà phê, hồ tiêu',106.72,16.68,'Đất feralit vùng đồi phía tây Quảng Trị hợp với cây công nghiệp lâu năm.','Mở rộng','tay'],
+  ['kinhte','bo','Chăn nuôi bò',105.45,19.2,'Đồi rộng có đồng cỏ, nguồn nước từ sông Con: thuận lợi nuôi gia súc lớn.','Mở rộng','tay'],
+  ['kinhte','td','Thuỷ điện Bản Vẽ',104.49,19.36,'Sông ngắn, dốc, chảy qua núi cao nên có trữ năng thuỷ điện.','Mở rộng','tay'],
+  ['kinhte','td','Thuỷ điện Trung Sơn',104.86,20.6,'Lợi dụng độ dốc thượng nguồn sông Mã.','Mở rộng','tay'],
+  ['kinhte','mo','Khai thác thiếc',104.98,19.47,'Dựa trên mỏ thiếc Quỳ Hợp.','Mở rộng','tay'],
+  ['kinhte','dl','Du lịch sinh thái Phong Nha',106.26,17.57,'Núi đá vôi tạo hang động đẹp, rừng nguyên sinh phong phú.','SGK','tay'],
+  ['kinhte','lu','Trồng lúa đồng bằng Thanh Hoá',105.72,19.93,'Đất phù sa sông Mã bồi đắp, địa hình phẳng, đủ nước tưới.','Mở rộng','giua'],
+  ['kinhte','lu','Trồng lúa Nghệ An – Hà Tĩnh',105.62,18.93,'Đất phù sa sông Cả và nguồn nước tưới dồi dào.','Mở rộng','giua'],
+  ['kinhte','lc','Lạc, vừng trên đất cát',105.66,19.08,'Đất cát ven biển nhẹ, thoát nước, hợp với cây công nghiệp hằng năm.','Mở rộng','giua'],
+  ['kinhte','xm','Sản xuất xi măng',105.7,19.27,'Đặt gần mỏ đá vôi và sét để giảm chi phí chở nguyên liệu.','Mở rộng','giua'],
+  ['kinhte','lu','Trồng lúa Quảng Trị – Huế',107.2,16.75,'Dải phù sa hẹp nằm sau cồn cát.','Mở rộng','giua'],
+  ['kinhte','cg','Cảng Nghi Sơn',105.84,19.3,'Bờ biển có đảo che chắn, nước đủ sâu cho tàu lớn.','Mở rộng','dong'],
+  ['kinhte','cg','Cảng Vũng Áng',106.44,18.13,'Vịnh kín, nước sâu, là cửa ra biển cho nước bạn Lào.','Mở rộng','dong'],
+  ['kinhte','cg','Cảng Chân Mây',107.99,16.35,'Vịnh kín gió, gần hành lang kinh tế Đông – Tây.','Mở rộng','dong'],
+  ['kinhte','db','Đánh bắt hải sản',106.95,18.15,'Biển rộng, nhiều bãi cá, bãi tôm.','SGK','dong'],
+  ['kinhte','nt','Nuôi thuỷ sản đầm phá',107.62,16.55,'Mặt nước Tam Giang – Cầu Hai rộng, kín sóng.','SGK','dong'],
+  ['kinhte','dl','Du lịch biển Sầm Sơn',105.95,19.78,'Bãi cát dài, thoải.','SGK','dong'],
+  ['kinhte','dl','Du lịch biển Lăng Cô',108.12,16.29,'Có cả núi, đầm và biển trong một không gian.','SGK','dong'],
+  ['ranh','tinh','THANH HOÁ',105.3,20.02,'Tỉnh phía bắc của vùng.','SGK',''],
+  ['ranh','tinh','NGHỆ AN',104.85,19.25,'Tỉnh trải rộng nhất vùng theo chiều đông – tây.','SGK',''],
+  ['ranh','tinh','HÀ TĨNH',105.75,18.32,'Nằm giữa sông Cả và dãy Hoành Sơn.','SGK',''],
+  ['ranh','tinh','QUẢNG TRỊ',106.55,17.3,'Từ 1/7/2025 gồm cả tỉnh Quảng Bình cũ.','SGK',''],
+  ['ranh','tinh','TP HUẾ',107.45,16.3,'Thành phố trực thuộc Trung ương từ 1/1/2025.','SGK',''],
+  ['ranh','ck','Cửa khẩu Na Mèo',104.68,20.3,'Cửa khẩu sang Lào ở Thanh Hoá.','SGK','tay'],
+  ['ranh','ck','Cửa khẩu Nậm Cắn',104.08,19.47,'Cửa khẩu sang Lào ở Nghệ An.','SGK','tay'],
+  ['ranh','ck','Cửa khẩu Cầu Treo',105.19,18.37,'Cửa khẩu sang Lào ở Hà Tĩnh.','SGK','tay'],
+  ['ranh','ck','Cửa khẩu Cha Lo',105.8,17.68,'Cửa khẩu sang Lào ở phía bắc Quảng Trị.','SGK','tay'],
+  ['ranh','ck','Cửa khẩu Lao Bảo',106.62,16.64,'Cửa khẩu sang Lào ở Quảng Trị.','SGK','tay'],
+  ['ranh','ck','Cửa khẩu La Lay',106.98,16.4,'Cửa khẩu sang Lào ở Quảng Trị.','SGK','tay']
+];
+const GHEP = [['Trồng rừng, bảo vệ rừng đầu nguồn','tay','Đồi núi rộng, đất feralit.'],['Trồng lúa','giua','Đất phù sa, địa hình phẳng.'],['Đánh bắt hải sản','dong','Biển rộng, nhiều bãi cá, bãi tôm.'],['Trồng chè, cà phê, hồ tiêu','tay','Đất feralit hợp cây lâu năm.'],['Trồng lạc, vừng','giua','Đất cát ven biển nhẹ, thoát nước.'],['Xây dựng cảng nước sâu','dong','Có vũng vịnh: Vũng Áng, Chân Mây.'],['Nhà máy thuỷ điện','tay','Sông dốc, chảy qua núi cao.'],['Nuôi thuỷ sản đầm phá','dong','Có phá Tam Giang – Cầu Hai.'],['Chăn nuôi gia súc lớn','tay','Có đồi và đồng cỏ rộng.'],['Du lịch tắm biển','dong','Có Sầm Sơn, Lăng Cô…']];
+const HOI = [
+ ['Từ tây sang đông, địa hình Bắc Trung Bộ lần lượt là',['Đồng bằng, đồi núi, biển đảo','Đồi núi, đồng bằng chuyển tiếp, biển và đảo','Cao nguyên, đồi núi, đồng bằng','Đồi núi, biển đảo, đồng bằng'],1,'Đồi núi phía tây thấp dần ra đồng bằng, rồi tới biển, thềm lục địa và đảo.'],
+ ['Loại đất chủ yếu ở khu vực đồi núi phía tây là',['Đất phù sa','Đất cát','Đất feralit','Đất mặn'],2,'Đồi núi phía tây chủ yếu là đất feralit; đồng bằng là phù sa và cồn cát.'],
+ ['Sông của vùng có giá trị thuỷ điện vì',['Dài và nhiều phù sa','Ngắn và dốc','Chảy êm quanh năm','Đều chảy sang Lào'],1,'Núi sát biển nên sông ngắn, dốc, dòng chảy mạnh.'],
+ ['Mỏ sắt lớn của vùng nằm ở',['Quỳ Hợp','Cổ Định','Thạch Khê','Phú Vang'],2,'Thạch Khê ở Hà Tĩnh. Quỳ Hợp có thiếc, Cổ Định có crôm, Phú Vang có ti-tan.'],
+ ['Rừng phòng hộ ven biển có vai trò chính là',['Cung cấp gỗ lim, táu','Chắn gió, chắn cát, giảm nhẹ thiên tai','Giữ nước cho thuỷ điện','Làm đồng cỏ chăn nuôi'],1,'Rừng ven biển và rừng đầu nguồn đều giúp phòng chống thiên tai.'],
+ ['Nước khoáng Thanh Tân thuộc',['Hà Tĩnh','Nghệ An','Thanh Hoá','Thành phố Huế'],3,'Sơn Kim ở Hà Tĩnh, Suối Bang ở Quảng Trị, Thanh Tân ở Huế.'],
+ ['Đặc điểm khí hậu của Bắc Trung Bộ là',['Nóng quanh năm, không có mùa đông','Nhiệt đới ẩm gió mùa, có một mùa đông lạnh','Ôn đới hải dương','Cận xích đạo'],1,'Khí hậu còn phân hoá theo chiều đông – tây và theo độ cao.'],
+ ['Điều kiện nào thuận lợi nhất để phát triển tổng hợp kinh tế biển?',['Có đảo, đầm phá, vũng vịnh, bãi tắm','Có nhiều núi đá vôi','Có đất feralit','Có nhiều hồ thuỷ lợi'],0,'Mỗi dạng tài nguyên biển gắn với một ngành: cảng, du lịch, đánh bắt, nuôi trồng.']
+];
+const TIM = ['Đảo Cồn Cỏ','Sắt Thạch Khê','Vườn quốc gia Phong Nha – Kẻ Bàng','Phá Tam Giang – Cầu Hai','Crôm, ni-ken Cổ Định','Hồ Kẻ Gỗ','Bãi tắm Sầm Sơn','Thiếc Quỳ Hợp','Hòn Mê','Vườn quốc gia Bạch Mã'];
+const NHOM = [
+ ['Nhóm 1 · Địa hình và đất','Mở lát cắt qua Nghệ An, Hà Tĩnh và Huế. Vẽ lại ba lát cắt, ghi tên loại đất. Đồng bằng nơi nào hẹp nhất?'],
+ ['Nhóm 2 · Khí hậu và nguồn nước','Bật lớp khí hậu và sông hồ. Giải thích vì sao sườn đông Trường Sơn khô nóng đầu mùa hạ, vì sao sông ngắn và dốc.'],
+ ['Nhóm 3 · Rừng và khoáng sản','Kể ba vườn quốc gia, năm loại khoáng sản kèm tên mỏ. Mỗi loại khoáng sản gắn với ngành công nghiệp nào?'],
+ ['Nhóm 4 · Biển và đảo','Tìm hai đảo, một đầm phá, hai vịnh, ba bãi tắm. Đề xuất một tuyến du lịch biển ba ngày và nêu lí do.']
+];
+const SGK = [
+ ['Trình bày đặc điểm phân hoá tự nhiên ở vùng Bắc Trung Bộ.',['Tự nhiên phân hoá rõ theo chiều tây – đông.','Địa hình, đất: phía tây là đồi núi, đất feralit; ở giữa là đồng bằng chuyển tiếp, đất phù sa và cồn cát; phía đông là biển, thềm lục địa, đảo.','Khí hậu: nhiệt đới ẩm gió mùa có một mùa đông lạnh, phân hoá đông – tây và theo độ cao.','Sông ngắn, dốc; nhiều hồ, đầm và nguồn nước khoáng.','Rừng, khoáng sản kim loại tập trung nhiều ở phía tây; đầm phá, bãi tắm, đảo ở phía đông.']],
+ ['Giải thích ảnh hưởng của tự nhiên đến sự hình thành cơ cấu kinh tế của vùng.',['Ba dải địa hình nối tiếp tạo cơ cấu nông nghiệp, lâm nghiệp, thuỷ sản theo chiều tây – đông.','Đồi núi, đất feralit, rừng: lâm nghiệp, cây công nghiệp lâu năm, chăn nuôi gia súc lớn, thuỷ điện.','Đồng bằng, phù sa, đất cát: lúa, lạc, vừng, chăn nuôi.','Khoáng sản sắt, crôm, thiếc, ti-tan, đá vôi: khai khoáng, luyện kim, vật liệu xây dựng.','Biển, đảo, vũng vịnh, bãi tắm, hang động: thuỷ sản, cảng biển, du lịch.','Thiên tai như bão, lũ, gió phơn gây khó khăn, nên phải giữ rừng đầu nguồn và ven biển.']]
+];
