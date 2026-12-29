@@ -61,3 +61,14 @@ footer{border:0;padding:8px 16px;font-size:13px}footer span{display:none}.g{font
 @media(max-height:640px) and (min-width:861px){footer span{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{#canh,#tab,footer span,button,.tim,.khongin{display:none!important}html,body,#app,aside,#noi{display:block;height:auto;overflow:visible;background:#fff}#noi>div:not(#bai){display:none}textarea{min-height:160px}}
+
+/* toàn màn hình */
+#phuonghuong{top:294px}#full .vao,#bang,#gv{display:none}
+.toan{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
+.toan #full .ra{display:none}.toan #full .vao{display:inline}.toan #bang{display:block}.toan #phuonghuong{top:348px}.toan #gv{display:block;margin-top:4px;font-size:13px}
+.toan aside{position:fixed;z-index:9;right:78px;top:16px;bottom:16px;width:min(410px,calc(100vw - 94px));height:auto;border-radius:18px;box-shadow:0 14px 50px #0008;display:none}
+.toan.mobang aside{display:flex}.toan #bang[aria-expanded=true]{background:var(--cam);color:#fff}
+@media(max-width:860px){#phuonghuong{top:270px}.toan #phuonghuong{top:320px}}
+@media(max-width:860px) and (orientation:portrait){.toan aside{left:0;right:0;top:auto;bottom:0;width:auto;height:46dvh;border-radius:18px 18px 0 0}.toan.mobang #khu{bottom:calc(46dvh + 10px)}.toan.mobang #the{bottom:calc(46dvh + 68px)}}
+@media(max-height:480px){#phuonghuong{display:none}#nut{gap:5px;top:8px}#nut button{height:44px}header p{display:none!important}.toan footer{display:none}}
+@media(min-width:861px),(orientation:landscape){.toan.mobang #khu{left:calc((100vw - min(410px,100vw - 94px) - 78px)/2)}.toan.mobang header{right:510px}}

@@ -202,8 +202,17 @@ function thoitim(t){tim=null;canhEl.classList.remove('dotim');if(luu)Object.assi
 /* nút */
 const zo=k=>{ctl.autoRotate&&0;const v=cam.position.clone().sub(ctl.target),l=Math.min(150,Math.max(6,v.length()*k));sph.setFromVector3(v);bay={t:performance.now(),ms:giam?1:300,t0:ctl.target.clone(),t1:ctl.target.clone(),s0:[sph.radius,sph.phi,sph.theta],s1:[l,sph.phi,sph.theta]}};
 $('to').onclick=()=>zo(.72);$('nho').onclick=()=>zo(1.38);$('xoay').onclick=()=>{ctl.autoRotate=!ctl.autoRotate;$('xoay').setAttribute('aria-pressed',ctl.autoRotate)};$('lai').onclick=()=>{ctl.autoRotate=false;$('xoay').setAttribute('aria-pressed',false);datkhu('all')};
+/* toàn màn hình: dùng chế độ của trình duyệt nếu có (iPhone không có), luôn cho mô hình phủ kín trang */
+const app=$('app'),fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+function khung(){if(cat)doivi(vi,1);else if(khu==='all')macdinh(700);else{const d=KHU[khu];toi(...d.vi,d.xa*1.45,d.goc,.85,700)}}
+function mobang(v){app.classList.toggle('mobang',v);$('bang').setAttribute('aria-expanded',v);cothu();if(v&&!$('cat').hidden)vebieu()}
+function toan(v){if(app.classList.contains('toan')===v)return;app.classList.toggle('toan',v);mobang(false);$('full').setAttribute('aria-pressed',v);$('full').title=v?'Thoát toàn màn hình':'Toàn màn hình';$('full').setAttribute('aria-label',$('full').title);setTimeout(()=>{cothu();khung()},250)}
+$('full').onclick=()=>{const v=!app.classList.contains('toan'),r=document.documentElement;try{const p=v?(r.requestFullscreen||r.webkitRequestFullscreen)?.call(r):fsEl()&&(document.exitFullscreen||document.webkitExitFullscreen).call(document);p?.catch?.(()=>{})}catch{}toan(v)};
+$('bang').onclick=()=>mobang(!app.classList.contains('mobang'));
+for(const s of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(s,()=>{if(!fsEl())toan(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')app.classList.contains('mobang')?mobang(false):toan(false)});
 /* chạy */
-function cothu(){rw=canhEl.clientWidth;rh=canhEl.clientHeight;ren.setSize(rw,rh);cam.aspect=rw/rh;cam.updateProjectionMatrix()}
+function cothu(){rw=canhEl.clientWidth;rh=canhEl.clientHeight;ren.setSize(rw,rh);cam.aspect=rw/rh;const m=$('app').classList.contains('mobang'),d=innerWidth<=860&&innerHeight>innerWidth;/* dịch mô hình khỏi bảng đang mở */cam.setViewOffset(rw,rh,m&&!d?Math.min(410,rw-94)/2+30:0,m&&d?rh*.2:0,rw,rh)}
 const ro=new ResizeObserver(cothu);ro.observe(canhEl);cothu();
 doimau('tunhien');datcao(14);lopcn();noiKham();vetim();
 cam.position.set(-30,70,70);ctl.target.set(0,0,0);macdinh(1900);
@@ -213,5 +222,6 @@ function chay(t){requestAnimationFrame(chay);if(document.hidden)return;
  if(bay){const k=Math.min(1,(t-bay.t)/bay.ms),e=k<0?0:k<.5?4*k**3:1-((-2*k+2)**3)/2;ctl.target.lerpVectors(bay.t0,bay.t1,e);const m=i=>bay.s0[i]+(bay.s1[i]-bay.s0[i])*e;cam.position.setFromSphericalCoords(m(0),m(1),m(2)).add(ctl.target);if(k>=1){const r=bay.r;bay=null;r&&r()}}
  ctl.update();if(!giam){ts.offset.y=-(t*.00012)%1;tg.forEach(q=>q.offset.x=-(t*.0004)%1)}
  kim.style.transform=`rotate(${ctl.getAzimuthalAngle()}rad)`;ren.render(sc,cam);vename()}
+if(location.hash==='#toan-man-hinh')toan(true);
 requestAnimationFrame(chay);window.BTB={datkhu,mo,chiLop,doimau,datcat};
 }
