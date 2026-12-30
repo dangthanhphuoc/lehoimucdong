@@ -3,7 +3,7 @@
 <title>Bắc Trung Bộ 3D · Địa lí 9</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Mô hình 3D tương tác: tự nhiên vùng Bắc Trung Bộ phân hoá từ tây sang đông. Địa lí 9, Bài 14, mục 2.">
-<link rel="stylesheet" href="kieu.css?v=2"></head><body>
+<link rel="stylesheet" href="kieu.css?v=3"></head><body>
 <div id="app">
 <section id="canh" aria-label="Mô hình 3D vùng Bắc Trung Bộ">
   <header><h1>Bắc Trung Bộ từ núi ra biển</h1><p>Địa lí 9 · Bài 14 · Mục 2. Điều kiện tự nhiên và tài nguyên thiên nhiên</p><p id="gv">Giáo viên: Đặng Thị Thanh Tâm · THCS Nguyễn Hồng Ánh</p></header>
@@ -21,7 +21,8 @@
   <nav id="khu" aria-label="Phóng tới khu vực"></nav>
 </section>
 <aside>
-  <nav id="tab" role="tablist"><button data-t="kham" aria-selected="true" role="tab">Khám phá</button><button data-t="lop" role="tab">Lớp</button><button data-t="cat" role="tab">Lát cắt</button><button data-t="bai" role="tab">Nhiệm vụ</button></nav>
+  <nav id="muc"><a href="vi-tri.html">Mục 1. Vị trí</a><a href="index.html" aria-current="page">Mục 2. Tự nhiên 3D</a><a href="tong-hop.html">Giáo viên</a></nav>
+  <nav id="tab" role="tablist"><button data-t="kham" aria-selected="true" role="tab">Khám phá</button><button data-t="lop" role="tab">Lớp</button><button data-t="cat" role="tab">Lát cắt</button><button data-t="bai" role="tab">Nhiệm vụ</button><button data-t="nop" role="tab">Nộp bài</button></nav>
   <div id="noi">
     <div id="kham"></div>
     <div id="lop" hidden>
@@ -39,9 +40,9 @@
       <div id="catchu"></div>
       <button class="chinh" id="tour">Bay từ tây sang đông</button>
     </div>
-    <div id="bai" hidden></div>
+    <div id="bai" hidden></div><div id="nop" hidden></div>
   </div>
   <footer>Giáo viên thực hiện: <b>Đặng Thị Thanh Tâm</b><br>Trường THCS Nguyễn Hồng Ánh, phường Hoà Xuân, Đà Nẵng<br><span>Nội dung theo SGK Lịch sử và Địa lí 9, Kết nối tri thức với cuộc sống. Đường bờ biển, ranh giới: Natural Earth. Độ cao và vị trí được khái quát theo Hình 14.1, dùng cho dạy học.</span></footer>
 </aside></div>
-<script src="three.min.js"></script><script src="OrbitControls.js"></script><script src="dia-hinh.js"></script><script src="du-lieu.js"></script><script src="app.js?v=2"></script>
+<script src="three.min.js"></script><script src="OrbitControls.js"></script><script src="dia-hinh.js"></script><script src="vung.js"></script><script src="chung.js?v=3"></script><script src="du-lieu.js"></script><script src="app.js?v=3"></script>
 </body></html>

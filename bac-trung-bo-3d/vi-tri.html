@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Vị trí Bắc Trung Bộ · Địa lí 9</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Bản đồ tương tác: vị trí địa lí và phạm vi lãnh thổ vùng Bắc Trung Bộ. Địa lí 9, Bài 14, mục 1.">
+<link rel="stylesheet" href="kieu.css?v=3"><link rel="stylesheet" href="vi-tri.css?v=3"></head><body>
+<div id="app">
+<section id="canh" aria-label="Bản đồ vùng Bắc Trung Bộ">
+  <svg id="bd" xmlns="http://www.w3.org/2000/svg"><g id="kh"></g></svg>
+  <header><h1>Vị trí vùng Bắc Trung Bộ</h1><p>Địa lí 9 · Bài 14 · Mục 1. Vị trí địa lí và phạm vi lãnh thổ</p><p id="gv">Giáo viên: Đặng Thị Thanh Tâm · THCS Nguyễn Hồng Ánh</p></header>
+  <svg id="phu" role="img" aria-label="Bản đồ phụ: vị trí Bắc Trung Bộ trong cả nước, có quần đảo Hoàng Sa và Trường Sa của Việt Nam"></svg>
+  <div id="nut">
+    <button id="full" aria-label="Toàn màn hình" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="ra" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="vao" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
+    <button id="bang" aria-label="Mở bảng nội dung" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button id="to" aria-label="Phóng to">+</button><button id="nho" aria-label="Thu nhỏ">−</button>
+    <button id="lai" aria-label="Xem toàn vùng"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6 10v9h12v-9"/></svg></button>
+  </div>
+  <div id="the" hidden></div>
+  <div id="khay" hidden></div>
+</section>
+<aside>
+  <nav id="muc"><a href="vi-tri.html" aria-current="page">Mục 1. Vị trí</a><a href="index.html">Mục 2. Tự nhiên 3D</a><a href="tong-hop.html">Giáo viên</a></nav>
+  <nav id="tab" role="tablist"><button data-t="kham" role="tab" aria-selected="true">Khám phá</button><button data-t="lop" role="tab">Lớp</button><button data-t="thu" role="tab">Thử thách</button><button data-t="nop" role="tab">Nộp bài</button></nav>
+  <div id="noi">
+    <div id="kham"></div>
+    <div id="lop" hidden><h2>Bật, tắt lớp thông tin</h2><div id="cong"></div><p class="hang"><button class="phu" id="bathet">Bật hết</button><button class="phu" id="tathet">Tắt hết</button></p></div>
+    <div id="thu" hidden></div>
+    <div id="nop" hidden></div>
+  </div>
+  <footer>Giáo viên thực hiện: <b>Đặng Thị Thanh Tâm</b><br>Trường THCS Nguyễn Hồng Ánh, phường Hoà Xuân, Đà Nẵng<br><span>Theo SGK Lịch sử và Địa lí 9, Kết nối tri thức với cuộc sống, Hình 14.1. Đường ranh giới: Natural Earth, đã đơn giản hoá, dùng cho dạy học.</span></footer>
+</aside></div>
+<script src="vung.js"></script><script src="chung.js?v=3"></script><script src="vi-tri.js?v=3"></script>
+</body></html>
