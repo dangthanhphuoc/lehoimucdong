@@ -2,12 +2,12 @@
 <html lang="vi"><head><meta charset="utf-8">
 <title>Tổng hợp bài làm · Bắc Trung Bộ</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<link rel="stylesheet" href="kieu.css?v=3">
+<link rel="stylesheet" href="kieu.css?v=4">
 <style>
 html,body{height:auto}body{overflow:auto;background:#fff}#muc{position:sticky;top:0;z-index:5;padding:0 max(0px,calc(50vw - 640px))}
 main{max-width:1240px;margin:0 auto;padding:28px 20px 60px}h1{color:var(--muc);letter-spacing:-.02em}
 .dan{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;margin-top:18px}.dan ol{margin:0;padding-left:22px}.dan li{margin-bottom:8px}
-#dan{min-height:150px}.so{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--muc);color:#fff;border-radius:18px;padding:18px 22px;gap:14px;margin:26px 0}.so b{display:block;font-size:34px;line-height:1.1;font-weight:800}.so span{font-size:15px}
+#tudong form{display:flex;gap:10px;align-items:end;flex-wrap:wrap}#tudong .o{margin:0;width:min(320px,100%)}#tudong .chinh{width:auto;margin:0}#dan{min-height:150px}.so{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--muc);color:#fff;border-radius:18px;padding:18px 22px;gap:14px;margin:26px 0}.so b{display:block;font-size:34px;line-height:1.1;font-weight:800}.so span{font-size:15px}
 .cuon{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:10px;text-align:right;border-bottom:1px solid var(--ke);white-space:nowrap;font-variant-numeric:tabular-nums}th{font-size:14px;vertical-align:bottom;white-space:normal;min-width:74px;background:var(--nhat)}th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}th:nth-child(2){min-width:150px}
 .xoa{border:0;background:none;min-width:40px;min-height:40px;font-size:18px;color:#9c2b20}.hang{flex-wrap:wrap;align-items:center}.hang .chinh{width:auto;margin:0}select{border:1px solid #9db3b1;border-radius:10px;min-height:44px;padding:6px 12px;font:inherit;background:#fff;color:inherit}
 .cot{columns:2;column-gap:34px}.nhomc{break-inside:avoid;margin-bottom:20px}.nhomc h3{font-size:17px;margin:0 0 4px}.th{display:grid;grid-template-columns:1fr 46px;gap:2px 10px;font-size:15px;padding:5px 0}.th i{grid-column:1/-1;height:8px;background:#dfe8e6;border-radius:4px;overflow:hidden}.th u{display:block;height:100%;background:#1d7a68}.th.yeu u{background:var(--cam)}.th b{text-align:right}
@@ -17,13 +17,14 @@ main{max-width:1240px;margin:0 auto;padding:28px 20px 60px}h1{color:var(--muc);l
 </style></head><body>
 <nav id="muc"><a href="vi-tri.html">Mục 1. Vị trí</a><a href="index.html">Mục 2. Tự nhiên 3D</a><a href="tong-hop.html" aria-current="page">Giáo viên</a></nav>
 <main><h1>Tổng hợp bài làm của lớp</h1>
-<div class="dan khongin"><div><label for="dan"><b>Dán tin nhắn bài nộp của học sinh vào đây</b></label><p class="nho">Dán một hay nhiều tin cùng lúc đều được, kể cả khi lẫn chữ khác.</p><textarea id="dan" placeholder="Bài 14 Bắc Trung Bộ. Nguyễn Văn A, lớp 9/1…"></textarea><div class="hang"><button class="chinh" id="them">Thêm vào bảng</button><button class="phu" id="mau">Xem thử với dữ liệu mẫu</button></div><p class="ket" id="tb" aria-live="polite" hidden></p></div>
-<div><b>Cách làm</b><ol><li>Gửi link bài học cho lớp. Học sinh làm Mục 1 và Mục 2 trên cùng một máy.</li><li>Cuối bài, học sinh vào thẻ <b>Nộp bài</b>, điền tên, bấm sao chép rồi dán vào Zalo gửi cô.</li><li>Cô mở trang này, sao chép tin nhắn của học sinh và dán vào ô bên cạnh.</li><li>Bấm <b>Tải bảng Excel</b> để lưu điểm.</li></ol></div></div>
+<div id="tudong" class="khongin" hidden><form id="mo"><label class="o">Mật khẩu giáo viên<input id="mk" type="password" autocomplete="current-password" required></label><button class="chinh">Xem bài của lớp</button></form><p class="ket" id="tt" aria-live="polite">Nhập mật khẩu để xem bài học sinh đã làm.</p></div>
+<details id="tay" class="khongin"><summary>Nhập bài học sinh gửi qua Zalo</summary><div class="dan"><div><label for="dan"><b>Dán tin nhắn bài nộp của học sinh vào đây</b></label><p class="nho">Dán một hay nhiều tin cùng lúc đều được, kể cả khi lẫn chữ khác.</p><textarea id="dan" placeholder="Bài 14 Bắc Trung Bộ. Nguyễn Văn A, lớp 9/1…"></textarea><div class="hang"><button class="chinh" id="them">Thêm vào bảng</button><button class="phu" id="mau">Xem thử với dữ liệu mẫu</button></div><p class="ket" id="tb" aria-live="polite" hidden></p></div>
+<div><b>Cách làm</b><ol><li>Gửi link bài học cho lớp. Học sinh làm Mục 1 và Mục 2 trên cùng một máy.</li><li>Cuối bài, học sinh vào thẻ <b>Nộp bài</b>, điền tên, bấm sao chép rồi dán vào Zalo gửi cô.</li><li>Cô mở trang này, sao chép tin nhắn của học sinh và dán vào ô bên cạnh.</li><li>Bấm <b>Tải bảng Excel</b> để lưu điểm.</li></ol></div></div></details>
 <div class="so"><div><b id="s1">0</b><span>học sinh đã nộp</span></div><div><b id="s2">–</b><span>điểm trung bình (thang 10)</span></div><div><b id="s3">–</b><span>đạt từ 5 điểm</span></div><div><b id="s4">–</b><span>đã làm đủ các phần</span></div></div>
 <div class="hang khongin"><select id="loc" aria-label="Lọc theo lớp"></select><select id="xep" aria-label="Sắp xếp"><option value="ten">Xếp theo tên</option><option value="diem">Điểm cao trước</option><option value="tg">Mới nộp trước</option></select><button class="chinh" id="xlsx">Tải bảng Excel</button><button class="phu" id="in">In</button><button class="phu" id="xoahet">Xoá hết</button></div>
 <div class="cuon" id="bang2"></div>
 <p class="nho">Điểm tính theo lần trả lời đầu tiên của lượt làm gần nhất, câu chưa làm tính 0. Nếu một em nộp nhiều lần, bảng giữ bài mới nhất. Mã nộp chỉ chống gửi thiếu, không chống làm hộ, nên dùng để tham khảo.</p>
 <h2>Câu nào cả lớp còn yếu</h2><p>Tỉ lệ học sinh trả lời đúng trong số em đã làm câu đó. Màu cam là dưới 50%.</p><div class="cot" id="cau"></div>
 <h2>Bài tự luận</h2><div id="luan"></div>
-<p class="nho">Dữ liệu chỉ lưu trên máy của cô, không gửi lên mạng. Giáo viên thực hiện: Đặng Thị Thanh Tâm, Trường THCS Nguyễn Hồng Ánh, phường Hoà Xuân, Đà Nẵng.</p></main>
-<script src="chung.js?v=3"></script><script src="tong-hop.js?v=3"></script></body></html>
+<p class="nho"><span id="noiluu">Dữ liệu chỉ lưu trên máy của cô, không gửi lên mạng.</span> Giáo viên thực hiện: Đặng Thị Thanh Tâm, Trường THCS Nguyễn Hồng Ánh, phường Hoà Xuân, Đà Nẵng.</p></main>
+<script src="cau-hinh.js?v=4"></script><script src="chung.js?v=4"></script><script src="tong-hop.js?v=4"></script></body></html>

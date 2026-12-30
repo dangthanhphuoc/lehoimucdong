@@ -104,7 +104,7 @@ const demc=()=>$('dc').textContent=`Đúng ${Bai.dem(Bai.kq().c)}/${HOI.length}`
 $('tn').onclick=e=>{const b=e.target.closest('[data-k]'),c=b?.closest('.cau');if(!c||c.dataset.x)return;const i=+c.dataset.i,h=HOI[i],ok=+b.dataset.k===h[2];c.dataset.x=1;b.classList.add(ok?'dung':'sai');c.querySelector(`[data-k="${h[2]}"]`).classList.add('dung');c.querySelector('.r').textContent=(ok?'Đúng. ':'Chưa đúng. ')+h[3];Bai.ghi('c',i,ok);demc()};
 $('lamlai').onclick=()=>{Bai.xoa('c');vetn()};
 $('vv').value=Bai.lay('v','');$('vv').oninput=()=>{Bai.dat('v',$('vv').value);document.dispatchEvent(new Event('baidoi'))};
-vetn();vethu();Bai.veNop($('nop'));
+vetn();vethu();Bai.veNop($('nop'));Bai.hoiTen();
 /* ---------- khung ---------- */
 $('tab').onclick=e=>{const t=e.target.dataset.t;if(!t)return;if(lam)thoat();document.querySelectorAll('#tab button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));for(const i of['kham','lop','thu','nop'])$(i).hidden=i!==t;$('noi').scrollTop=0};
 const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
